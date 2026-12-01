@@ -192,7 +192,16 @@ export default function ProfileScreen({ navigation }) {
                         <IconButton accessibilityLabel={friendsLabel} onPress={handlePressFriends}>
                             <FriendsIcon />
                         </IconButton>
-                        {requests.length > 0 && <Text>{requests.length}</Text>}
+                        {requests.length > 0 && (
+                            <View
+                                style={styles.requestBadge}
+                                pointerEvents='none'
+                                accessibilityElementsHidden={true}
+                                importantForAccessibility='no-hide-descendants'
+                            >
+                                <Text style={styles.requestBadgeText}>{requests.length}</Text>
+                            </View>
+                        )}
                     </View>
                 </View>
                 <View style={styles.hero}>
@@ -305,10 +314,29 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        marginTop: 8,
         marginRight: 16,
     },
+    requestBadge: {
+        position: 'absolute',
+        top: -6,
+        right: -6,
+        justifyContent: 'center',
+        alignItems: 'center',
+        minWidth: 22,
+        height: 22,
+        paddingHorizontal: 5,
+        borderRadius: 11,
+        borderWidth: 2,
+        borderColor: colors.requestBadgeBorder,
+        backgroundColor: colors.requestBadge,
+    },
+    requestBadgeText: {
+        fontFamily: fonts.extraBold,
+        fontSize: 12,
+        color: colors.requestBadgeText,
+    },
     title: {
-        marginTop: 8,
         marginHorizontal: 16,
         fontFamily: fonts.display,
         fontSize: 32,
@@ -321,7 +349,7 @@ const styles = StyleSheet.create({
     hero: {
         alignItems: 'center',
         gap: 8,
-        marginTop: 28,
+        marginTop: 20,
     },
     avatarWrap: {
         width: 136,

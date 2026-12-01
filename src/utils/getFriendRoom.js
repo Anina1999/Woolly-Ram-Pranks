@@ -1,14 +1,15 @@
 import getRoomPlayers from './getRoomPlayers';
 
-export default function getFriendRoomText(friendId, rooms, players) {
+export default function getFriendRoom(friendId, rooms, players) {
     const player = players.find((roomPlayer) => roomPlayer.profileId === friendId);
     const room = rooms.find((playerRoom) => playerRoom.id === player?.roomId);
 
     if (!room) {
-        return 'Not in a room';
+        return null;
     }
 
-    const playerCount = getRoomPlayers(players, room.id).length;
-
-    return `In a room · ${playerCount}/${room.maxPlayers}`;
+    return {
+        playerCount: getRoomPlayers(players, room.id).length,
+        maxPlayers: room.maxPlayers,
+    };
 }

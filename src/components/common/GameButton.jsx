@@ -16,6 +16,7 @@ export default function GameButton({
     children,
 }) {
     const isLarge = size === 'large';
+    const isSmall = size === 'small';
     const isSecondary = variant === 'secondary';
     const isDanger = variant === 'danger';
     const isDangerSecondary = variant === 'dangerSecondary';
@@ -40,12 +41,14 @@ export default function GameButton({
         <Pressable
             style={({ pressed }) => [
                 styles.button,
+                isSmall && styles.buttonSmall,
                 isSecondary && styles.buttonSecondary,
                 isDanger && styles.buttonDanger,
                 isDangerSecondary && styles.buttonDangerSecondary,
                 isAccent && styles.buttonAccent,
                 isDisabled && styles.buttonDisabled,
                 pressed && styles.buttonPressed,
+                pressed && isSmall && styles.buttonSmallPressed,
                 style,
             ]}
             disabled={isDisabled || isLoading}
@@ -56,6 +59,7 @@ export default function GameButton({
                 style={[
                     styles.face,
                     isLarge && styles.faceLarge,
+                    isSmall && styles.faceSmall,
                     isSecondary && styles.faceSecondary,
                     isDanger && styles.faceDanger,
                     isDangerSecondary && styles.faceDangerSecondary,
@@ -71,6 +75,7 @@ export default function GameButton({
                     style={[
                         styles.title,
                         isLarge && styles.titleLarge,
+                        isSmall && styles.titleSmall,
                         isSecondary && styles.titleSecondary,
                         isDangerSecondary && styles.titleDangerSecondary,
                         isAccent && styles.titleAccent,
@@ -89,6 +94,10 @@ const styles = StyleSheet.create({
         paddingBottom: 4,
         borderRadius: 16,
         backgroundColor: colors.primaryEdge,
+    },
+    buttonSmall: {
+        paddingBottom: 3,
+        borderRadius: 12,
     },
     buttonSecondary: {
         backgroundColor: colors.frame,
@@ -109,6 +118,9 @@ const styles = StyleSheet.create({
         marginTop: 4,
         paddingBottom: 0,
     },
+    buttonSmallPressed: {
+        marginTop: 3,
+    },
     face: {
         flexDirection: 'row',
         justifyContent: 'center',
@@ -122,6 +134,11 @@ const styles = StyleSheet.create({
     faceLarge: {
         gap: 10,
         height: 56,
+    },
+    faceSmall: {
+        height: 41,
+        paddingHorizontal: 12,
+        borderRadius: 12,
     },
     faceSecondary: {
         borderWidth: 2,
@@ -169,6 +186,10 @@ const styles = StyleSheet.create({
     },
     titleLarge: {
         fontSize: 22,
+    },
+    titleSmall: {
+        fontSize: 16,
+        textShadowOffset: { width: 0, height: 1 },
     },
     titleSecondary: {
         color: colors.actionText,

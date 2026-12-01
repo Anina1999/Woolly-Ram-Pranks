@@ -41,7 +41,7 @@ export default function SettingsScreen({ navigation }) {
             </BackHeader>
             <ScreenPanel style={styles.panel}>
                 <ScrollView contentContainerStyle={styles.content}>
-                    <CardSectiontitle='SOUND'>
+                    <CardSection title='SOUND'>
                         <VolumeSetting
                             icon={<MusicIcon />}
                             mutedIcon={<MusicOffIcon />}
@@ -58,7 +58,7 @@ export default function SettingsScreen({ navigation }) {
                             onChange={setSoundEffectsVolume}
                         />
                     </CardSection>
-                    <CardSectiontitle='GAMEPLAY'>
+                    <CardSection title='GAMEPLAY'>
                         <SettingRow icon={<VibrationIcon />} label='Vibration' style={styles.switchRow}>
                             <ToggleSwitch
                                 value={isVibrationOn}
@@ -77,7 +77,7 @@ export default function SettingsScreen({ navigation }) {
                             />
                         </SettingRow>
                     </CardSection>
-                    <CardSectiontitle='GENERAL'>
+                    <CardSection title='GENERAL'>
                         <SettingRow icon={<GlobeIcon size={22} color={colors.actionText} />} label='Language'>
                             <Text style={styles.language}>English</Text>
                             <ForwardIcon size={18} color={colors.muted} />

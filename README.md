@@ -416,6 +416,7 @@
 
 - [x] Add the Friends button with the requests count to Profile
 - [x] Add the Friends screen with my requests, my friends and the room each friend is in
+- [x] Add style to the Friends screen and the requests badge
 
 </details>
 
