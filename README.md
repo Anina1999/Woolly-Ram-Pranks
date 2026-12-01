@@ -487,5 +487,6 @@
 - [x] Save my profile photo in Supabase Storage
 - [x] Add style to saving the profile photo
 - [x] Show a loading screen while my player loads
+- [x] Add style to the loading screen
 
 </details>
