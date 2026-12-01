@@ -9,7 +9,7 @@ export default function Spinner({ size = 18, color = colors.spinnerArc, trackCol
     const rotate = useSpin();
 
     return (
-        <Animated.View style={{ transform: [{ rotate }] }}>
+        <Animated.View style={{ width: size, height: size, transform: [{ rotate }] }}>
             <Svg width={size} height={size} viewBox='0 0 22 22'>
                 <Circle cx={11} cy={11} r={8} fill='none' stroke={trackColor} strokeWidth={3.5} />
                 <Path

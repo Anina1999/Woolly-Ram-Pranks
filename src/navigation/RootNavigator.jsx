@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AppNavigator from './AppNavigator';
 import AuthNavigator from './AuthNavigator';
 import CreateRoomScreen from '../screens/CreateRoomScreen';
+import LoadingScreen from '../screens/LoadingScreen';
 import ProfileErrorScreen from '../screens/ProfileErrorScreen';
 import WaitingRoomScreen from '../screens/WaitingRoomScreen';
 import SettingsScreen from '../screens/SettingsScreen';
@@ -19,7 +20,7 @@ export default function RootNavigator() {
     const isProfileLoading = user && !profile && !profileError;
 
     if (isLoading || isProfileLoading) {
-        return null;
+        return <LoadingScreen />;
     }
 
     return (

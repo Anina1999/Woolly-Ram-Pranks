@@ -486,5 +486,6 @@
 - [x] Install the file system "npx expo install expo-file-system"
 - [x] Save my profile photo in Supabase Storage
 - [x] Add style to saving the profile photo
+- [x] Show a loading screen while my player loads
 
 </details>
