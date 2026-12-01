@@ -1,7 +1,7 @@
 const profileStats = {
-    gamesPlayed: 42,
-    wins: 27,
-    bestTimeSeconds: 168,
+    gamesPlayed: 0,
+    wins: 0,
+    bestTimeSeconds: null,
 };
 
 export default profileStats;

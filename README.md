@@ -403,6 +403,7 @@
 - [x] Explain why the camera is needed before asking again
 - [x] Add style to the camera access message and Open settings
 - [x] Add the scene background to Profile
+- [x] Show zero stats until games are saved
 
 </details>
 
