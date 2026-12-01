@@ -30,5 +30,5 @@ export default function useProfileData(userId) {
         }
     }, [userId]);
 
-    return { profile, isLoading, error, reloadProfile };
+    return { profile, isLoading, error, reloadProfile, setProfile };
 }

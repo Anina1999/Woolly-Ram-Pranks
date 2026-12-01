@@ -1,10 +1,27 @@
 import supabase from './supabase';
 
+const PROFILE_FIELDS = 'id, name:username, wool, bandana, avatarUrl:avatar_url';
+
 export async function getProfile(profileId) {
     const { data, error } = await supabase
         .from('profiles')
-        .select('id, name:username, wool, bandana, avatarUrl:avatar_url')
+        .select(PROFILE_FIELDS)
         .eq('id', profileId)
+        .single();
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}
+
+export async function updateAvatarUrl(profileId, avatarUrl) {
+    const { data, error } = await supabase
+        .from('profiles')
+        .update({ avatar_url: avatarUrl })
+        .eq('id', profileId)
+        .select(PROFILE_FIELDS)
         .single();
 
     if (error) {

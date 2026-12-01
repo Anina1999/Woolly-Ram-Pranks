@@ -37,36 +37,47 @@ const PHOTO_OPTIONS = {
 
 export default function ProfileScreen() {
     const { user } = useAuthContext();
-    const { profile } = useProfileContext();
+    const { profile, changeAvatar } = useProfileContext();
     const { isLoggingOut, logOutError, handlePressLogOut } = useLogOut();
     const [isPhotoSheetVisible, setIsPhotoSheetVisible] = useState(false);
-    const [photoUri, setPhotoUri] = useState(null);
+    const [isSavingPhoto, setIsSavingPhoto] = useState(false);
     const [photoError, setPhotoError] = useState('');
     const [canOpenSettings, setCanOpenSettings] = useState(false);
     const [isCameraInfoVisible, setIsCameraInfoVisible] = useState(false);
 
     const { gamesPlayed, wins, bestTimeSeconds } = profileStats;
     const winRate = gamesPlayed > 0 ? Math.round((wins / gamesPlayed) * 100) : 0;
-    const shownPhoto = photoUri ?? profile.avatarUrl;
 
     const handlePressChangePhoto = () => {
         setIsPhotoSheetVisible(true);
     };
 
     const handleClosePhotoSheet = () => {
+        if (isSavingPhoto) {
+            return;
+        }
+
         setIsPhotoSheetVisible(false);
         setIsCameraInfoVisible(false);
         setPhotoError('');
         setCanOpenSettings(false);
     };
 
-    const savePickedPhoto = (result) => {
+    const savePickedPhoto = async (result) => {
         if (result.canceled) {
             return;
         }
 
-        setPhotoUri(result.assets[0].uri);
-        setIsPhotoSheetVisible(false);
+        setIsSavingPhoto(true);
+
+        try {
+            await changeAvatar(result.assets[0]);
+            setIsPhotoSheetVisible(false);
+        } catch {
+            setPhotoError("Couldn't save your photo. Check your connection and try again.");
+        } finally {
+            setIsSavingPhoto(false);
+        }
     };
 
     const showCameraDenied = (canAskAgain) => {
@@ -89,13 +100,17 @@ export default function ProfileScreen() {
             }
 
             const result = await ImagePicker.launchCameraAsync(PHOTO_OPTIONS);
-            savePickedPhoto(result);
+            await savePickedPhoto(result);
         } catch {
             setPhotoError("Couldn't open the camera. Try again.");
         }
     };
 
     const handlePressTakePhoto = async () => {
+        if (isSavingPhoto) {
+            return;
+        }
+
         setPhotoError('');
         setCanOpenSettings(false);
 
@@ -128,12 +143,16 @@ export default function ProfileScreen() {
     };
 
     const handlePressChooseFromGallery = async () => {
+        if (isSavingPhoto) {
+            return;
+        }
+
         setPhotoError('');
         setCanOpenSettings(false);
 
         try {
             const result = await ImagePicker.launchImageLibraryAsync(PHOTO_OPTIONS);
-            savePickedPhoto(result);
+            await savePickedPhoto(result);
         } catch {
             setPhotoError("Couldn't open the gallery. Try again.");
         }
@@ -152,8 +171,8 @@ export default function ProfileScreen() {
                 <View style={styles.hero}>
                     <View style={styles.avatarWrap}>
                         <View style={styles.avatarFrame}>
-                            {shownPhoto ? (
-                                <Image source={{ uri: shownPhoto }} style={[styles.photo, styles.avatar]} />
+                            {profile.avatarUrl ? (
+                                <Image source={{ uri: profile.avatarUrl }} style={[styles.photo, styles.avatar]} />
                             ) : (
                                 <RamAvatar
                                     wool={profile.wool}
@@ -212,6 +231,7 @@ export default function ProfileScreen() {
             </ScrollView>
             <ChangePhotoSheet
                 visible={isPhotoSheetVisible}
+                isSaving={isSavingPhoto}
                 error={photoError}
                 canOpenSettings={canOpenSettings}
                 isCameraInfoVisible={isCameraInfoVisible}

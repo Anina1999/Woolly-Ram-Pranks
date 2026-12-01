@@ -11,6 +11,7 @@ import { colors, fonts } from '../../styles/theme';
 
 export default function ChangePhotoSheet({
     visible,
+    isSaving,
     error,
     canOpenSettings,
     isCameraInfoVisible,
@@ -52,6 +53,7 @@ export default function ChangePhotoSheet({
                             onPress={onChooseFromGallery}
                         />
                     </View>
+                    {isSaving && <Text>Saving your photo…</Text>}
                     {error !== '' && (
                         <View>
                             <FormError message={error} />
