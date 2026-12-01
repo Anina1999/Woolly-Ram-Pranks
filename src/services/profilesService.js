@@ -3,7 +3,7 @@ import supabase from './supabase';
 export async function getProfile(profileId) {
     const { data, error } = await supabase
         .from('profiles')
-        .select('id, name:username, wool, bandana')
+        .select('id, name:username, wool, bandana, avatarUrl:avatar_url')
         .eq('id', profileId)
         .single();
 

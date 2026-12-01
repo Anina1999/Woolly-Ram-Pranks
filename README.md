@@ -482,5 +482,6 @@
 - [x] Style the profile error screen
 - [x] Show my own name, ram and email
 - [x] Use my own account in rooms and reload them when I log in or out
+- [x] Show my saved profile photo
 
 </details>

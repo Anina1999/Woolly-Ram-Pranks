@@ -47,6 +47,7 @@ export default function ProfileScreen() {
 
     const { gamesPlayed, wins, bestTimeSeconds } = profileStats;
     const winRate = gamesPlayed > 0 ? Math.round((wins / gamesPlayed) * 100) : 0;
+    const shownPhoto = photoUri ?? profile.avatarUrl;
 
     const handlePressChangePhoto = () => {
         setIsPhotoSheetVisible(true);
@@ -151,8 +152,8 @@ export default function ProfileScreen() {
                 <View style={styles.hero}>
                     <View style={styles.avatarWrap}>
                         <View style={styles.avatarFrame}>
-                            {photoUri ? (
-                                <Image source={{ uri: photoUri }} style={[styles.photo, styles.avatar]} />
+                            {shownPhoto ? (
+                                <Image source={{ uri: shownPhoto }} style={[styles.photo, styles.avatar]} />
                             ) : (
                                 <RamAvatar
                                     wool={profile.wool}
