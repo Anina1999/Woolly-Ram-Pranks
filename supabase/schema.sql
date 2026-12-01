@@ -58,13 +58,15 @@ create table game_results (
     created_at timestamptz not null default now()
 );
 
--- A friend request is PENDING until the other player accepts it; Decline and Remove delete the row
+-- A friend request is PENDING until the other player accepts it; Decline and Remove delete the row.
+-- accepted_at is set by a trigger when the request is accepted.
 create table friendships (
     id uuid primary key default gen_random_uuid(),
     requester_id uuid not null references profiles (id) on delete cascade,
     addressee_id uuid not null references profiles (id) on delete cascade,
     status text not null default 'PENDING' check (status in ('PENDING', 'ACCEPTED')),
     created_at timestamptz not null default now(),
+    accepted_at timestamptz,
     check (requester_id <> addressee_id)
 );
 
@@ -144,7 +146,7 @@ grant update (host_id, is_private, max_players, difficulty) on rooms to authenti
 grant insert, delete on room_players to authenticated;
 grant update (is_ready) on room_players to authenticated;
 grant update (avatar_url) on profiles to authenticated;
-grant insert (requester_id, addressee_id), delete on friendships to authenticated;
+grant delete on friendships to authenticated;
 grant update (status) on friendships to authenticated;
 
 create policy "Players can create rooms they host"
@@ -208,12 +210,6 @@ create policy "Players can update their own profile"
     to authenticated
     using (id = (select auth.uid()))
     with check (id = (select auth.uid()));
-
--- A request is always sent as me; the column grant leaves status at its default PENDING
-create policy "Players can send friend requests"
-    on friendships for insert
-    to authenticated
-    with check (requester_id = (select auth.uid()));
 
 -- Only the player who got the request can accept it, and only from PENDING to ACCEPTED
 create policy "Players can accept requests sent to them"
@@ -297,6 +293,54 @@ $$;
 create trigger on_room_created
     after insert on rooms
     for each row execute function create_room_code();
+
+-- Sends a friend request from the logged-in player and returns its status.
+-- If the other player has already sent me a request (even at the same moment), the unique pair index stops the insert,
+-- so their request is accepted instead and the result is ACCEPTED. Any other duplicate raises the 23505 again.
+create function send_friend_request(p_addressee_id uuid)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    insert into public.friendships (requester_id, addressee_id) values (auth.uid(), p_addressee_id);
+
+    return 'PENDING';
+exception
+    when unique_violation then
+        update public.friendships
+        set status = 'ACCEPTED'
+        where requester_id = p_addressee_id and addressee_id = auth.uid() and status = 'PENDING';
+
+        if found then
+            return 'ACCEPTED';
+        end if;
+
+        raise;
+end;
+$$;
+
+revoke execute on function send_friend_request(uuid) from public, anon;
+grant execute on function send_friend_request(uuid) to authenticated;
+
+create function set_accepted_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+    new.accepted_at = now();
+
+    return new;
+end;
+$$;
+
+create trigger on_friendship_accepted
+    before update of status on friendships
+    for each row
+    when (old.status = 'PENDING' and new.status = 'ACCEPTED')
+    execute function set_accepted_at();
 
 -- Creates the profile when a player registers in the app (the username comes from signUp options.data).
 -- Users added by hand in the Dashboard have no username, so they are skipped and seed.sql adds their profiles.
