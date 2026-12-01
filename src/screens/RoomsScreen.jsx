@@ -2,25 +2,25 @@ import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import EmptyRooms from '../components/rooms/EmptyRooms';
+import EmptyState from '../components/common/EmptyState';
 import FilterChip from '../components/common/FilterChip';
 import FindRoom from '../components/rooms/FindRoom';
 import ForwardIcon from '../components/icons/ForwardIcon';
 import GameButton from '../components/common/GameButton';
 import IconButton from '../components/common/IconButton';
+import LoadError from '../components/common/LoadError';
+import LoadingMessage from '../components/common/LoadingMessage';
 import ModalPanel from '../components/common/ModalPanel';
 import PlusIcon from '../components/icons/PlusIcon';
 import Ram from '../components/characters/Ram';
 import RamAvatar from '../components/characters/RamAvatar';
 import RefreshButton from '../components/common/RefreshButton';
-import RefreshIcon from '../components/icons/RefreshIcon';
 import RoomCard from '../components/rooms/RoomCard';
 import RoomCardSkeleton from '../components/rooms/RoomCardSkeleton';
 import RoomDetails from '../components/rooms/RoomDetails';
 import SceneBackground from '../components/common/SceneBackground';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SearchIcon from '../components/icons/SearchIcon';
-import Spinner from '../components/common/Spinner';
 
 import friends from '../data/friends';
 
@@ -292,26 +292,20 @@ export default function RoomsScreen({ navigation }) {
                 </View>
                 {isFirstLoad && (
                     <View style={styles.loading}>
-                        <View style={styles.loadingMessage}>
-                            <Spinner />
-                            <Text style={styles.loadingText}>Rounding up rooms…</Text>
-                        </View>
+                        <LoadingMessage text='Rounding up rooms…' />
                         {SKELETON_OPACITIES.map((opacity) => (
                             <RoomCardSkeleton key={opacity} opacity={opacity} />
                         ))}
                     </View>
                 )}
                 {error && (
-                    <View style={styles.error}>
-                        <Ram wool={profile.wool} bandana={profile.bandana} pose='dizzy' size={150} />
-                        <Text style={styles.errorTitle}>Couldn't load rooms</Text>
-                        <Text style={styles.errorText}>
-                            The farm's signal got tangled in a fence. Check your connection.
-                        </Text>
-                        <GameButton title='Try again' style={styles.tryAgain} onPress={reloadData}>
-                            <RefreshIcon />
-                        </GameButton>
-                    </View>
+                    <LoadError
+                        wool={profile.wool}
+                        bandana={profile.bandana}
+                        title="Couldn't load rooms"
+                        text="The farm's signal got tangled in a fence. Check your connection."
+                        onPressTryAgain={reloadData}
+                    />
                 )}
                 {!isFirstLoad && !error && (
                     <FlatList
@@ -325,13 +319,13 @@ export default function RoomsScreen({ navigation }) {
                             shownRooms.length > 0 && <Text style={styles.count}>{countText}</Text>
                         }
                         ListEmptyComponent={
-                            <EmptyRooms title={emptyTitle} text={shownEmptyText}>
+                            <EmptyState title={emptyTitle} text={shownEmptyText}>
                                 {!isInRoom && !isPrivateFilter && (
                                     <GameButton title='Create a room' onPress={handlePressCreateRoom}>
                                         <PlusIcon strokeWidth={3.6} />
                                     </GameButton>
                                 )}
-                            </EmptyRooms>
+                            </EmptyState>
                         }
                     />
                 )}
@@ -502,44 +496,6 @@ const styles = StyleSheet.create({
         paddingTop: 2,
         paddingHorizontal: 12,
         paddingBottom: 12,
-    },
-    loadingMessage: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: 8,
-        padding: 6,
-    },
-    loadingText: {
-        fontFamily: fonts.bold,
-        fontSize: 14,
-        color: colors.muted,
-    },
-    error: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: 10,
-        paddingHorizontal: 28,
-        paddingBottom: 20,
-    },
-    errorTitle: {
-        textAlign: 'center',
-        fontFamily: fonts.display,
-        fontSize: 26,
-        lineHeight: 30,
-        color: colors.errorTitle,
-    },
-    errorText: {
-        textAlign: 'center',
-        fontFamily: fonts.regular,
-        fontSize: 15,
-        lineHeight: 22,
-        color: colors.muted,
-    },
-    tryAgain: {
-        width: 200,
-        marginTop: 6,
     },
     list: {
         flexGrow: 1,

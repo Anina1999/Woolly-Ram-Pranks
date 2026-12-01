@@ -1,16 +1,20 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import Dog from '../characters/Dog';
+import GameButton from './GameButton';
+import Ram from '../characters/Ram';
+import RefreshIcon from '../icons/RefreshIcon';
 
 import { colors, fonts } from '../../styles/theme';
 
-export default function EmptyRooms({ title, text, children }) {
+export default function LoadError({ wool, bandana, title, text, onPressTryAgain }) {
     return (
         <View style={styles.container}>
-            <Dog pose='stunned' size={180} />
+            <Ram wool={wool} bandana={bandana} pose='dizzy' size={150} />
             <Text style={styles.title}>{title}</Text>
             <Text style={styles.text}>{text}</Text>
-            {children && <View style={styles.action}>{children}</View>}
+            <GameButton title='Try again' style={styles.tryAgain} onPress={onPressTryAgain}>
+                <RefreshIcon />
+            </GameButton>
         </View>
     );
 }
@@ -22,14 +26,14 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: 10,
         paddingHorizontal: 28,
-        paddingBottom: 40,
+        paddingBottom: 20,
     },
     title: {
         textAlign: 'center',
         fontFamily: fonts.display,
         fontSize: 26,
         lineHeight: 30,
-        color: colors.text,
+        color: colors.errorTitle,
     },
     text: {
         textAlign: 'center',
@@ -38,7 +42,7 @@ const styles = StyleSheet.create({
         lineHeight: 22,
         color: colors.muted,
     },
-    action: {
+    tryAgain: {
         width: 200,
         marginTop: 6,
     },

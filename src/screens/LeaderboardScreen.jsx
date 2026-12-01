@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import EmptyState from '../components/common/EmptyState';
 import LeaderboardBackground from '../components/leaderboard/LeaderboardBackground';
 import LeaderboardRow from '../components/leaderboard/LeaderboardRow';
+import LoadError from '../components/common/LoadError';
+import LoadingMessage from '../components/common/LoadingMessage';
 import PodiumPlace from '../components/leaderboard/PodiumPlace';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SegmentTab from '../components/common/SegmentTab';
@@ -21,9 +24,11 @@ import { colors, fonts } from '../styles/theme';
 
 export default function LeaderboardScreen() {
     const { profile } = useProfileContext();
-    const { players, isLoading, reloadData } = useLeaderboardData();
+    const { players, isLoading, error, reloadData } = useLeaderboardData();
     const [sortBy, setSortBy] = useState('time');
 
+    const isFirstLoad = isLoading && players.length === 0;
+    const isListShown = !isFirstLoad && !error;
     const isWins = sortBy === 'wins';
     const sortedPlayers = getSortedPlayers(players, sortBy);
     const [first, second, third] = sortedPlayers;
@@ -57,28 +62,48 @@ export default function LeaderboardScreen() {
                 />
             </View>
             <View style={styles.podium}>
-                {second && <PodiumPlace player={second} place={2} value={getValue(second)} />}
-                {first && <PodiumPlace player={first} place={1} value={getValue(first)} />}
-                {third && <PodiumPlace player={third} place={3} value={getValue(third)} />}
+                {isListShown && second && <PodiumPlace player={second} place={2} value={getValue(second)} />}
+                {isListShown && first && <PodiumPlace player={first} place={1} value={getValue(first)} />}
+                {isListShown && third && <PodiumPlace player={third} place={3} value={getValue(third)} />}
             </View>
             <ScreenPanel>
-                <FlatList
-                    data={otherPlayers}
-                    keyExtractor={(player) => player.id}
-                    contentContainerStyle={styles.list}
-                    refreshing={isLoading}
-                    onRefresh={reloadData}
-                    renderItem={({ item, index }) => (
-                        <LeaderboardRow
-                            rank={index + 4}
-                            player={item}
-                            value={getValue(item)}
-                            detail={getDetail(item)}
-                            isMe={item.id === profile.id}
-                        />
-                    )}
-                />
-                {!isRanked && (
+                {isFirstLoad && <LoadingMessage text='Counting the wins…' style={styles.loading} />}
+                {error && (
+                    <LoadError
+                        wool={profile.wool}
+                        bandana={profile.bandana}
+                        title="Couldn't load the leaderboard"
+                        text="The farm's signal got tangled in a fence. Check your connection."
+                        onPressTryAgain={reloadData}
+                    />
+                )}
+                {isListShown && (
+                    <FlatList
+                        data={otherPlayers}
+                        keyExtractor={(player) => player.id}
+                        contentContainerStyle={styles.list}
+                        refreshing={isLoading}
+                        onRefresh={reloadData}
+                        renderItem={({ item, index }) => (
+                            <LeaderboardRow
+                                rank={index + 4}
+                                player={item}
+                                value={getValue(item)}
+                                detail={getDetail(item)}
+                                isMe={item.id === profile.id}
+                            />
+                        )}
+                        ListEmptyComponent={
+                            players.length === 0 && (
+                                <EmptyState
+                                    title='No games yet'
+                                    text='Finish a game and the best players show up here.'
+                                />
+                            )
+                        }
+                    />
+                )}
+                {isListShown && !isRanked && (
                     <LeaderboardRow
                         rank='—'
                         player={me}
@@ -141,7 +166,11 @@ const styles = StyleSheet.create({
         marginTop: 22,
         marginHorizontal: 16,
     },
+    loading: {
+        marginTop: 12,
+    },
     list: {
+        flexGrow: 1,
         gap: 8,
         paddingTop: 12,
         paddingHorizontal: 10,
