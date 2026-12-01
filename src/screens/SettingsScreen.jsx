@@ -5,6 +5,7 @@ import Constants from 'expo-constants';
 
 import BackHeader from '../components/common/BackHeader';
 import BellIcon from '../components/icons/BellIcon';
+import CardSection from '../components/common/CardSection';
 import ForwardIcon from '../components/icons/ForwardIcon';
 import GlobeIcon from '../components/icons/GlobeIcon';
 import HelpIcon from '../components/icons/HelpIcon';
@@ -13,7 +14,6 @@ import MusicOffIcon from '../components/icons/MusicOffIcon';
 import SceneBackground from '../components/common/SceneBackground';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SettingRow from '../components/settings/SettingRow';
-import SettingsSection from '../components/settings/SettingsSection';
 import ShieldIcon from '../components/icons/ShieldIcon';
 import SoundIcon from '../components/icons/SoundIcon';
 import SoundOffIcon from '../components/icons/SoundOffIcon';
@@ -41,7 +41,7 @@ export default function SettingsScreen({ navigation }) {
             </BackHeader>
             <ScreenPanel style={styles.panel}>
                 <ScrollView contentContainerStyle={styles.content}>
-                    <SettingsSection title='SOUND'>
+                    <CardSectiontitle='SOUND'>
                         <VolumeSetting
                             icon={<MusicIcon />}
                             mutedIcon={<MusicOffIcon />}
@@ -57,8 +57,8 @@ export default function SettingsScreen({ navigation }) {
                             value={soundEffectsVolume}
                             onChange={setSoundEffectsVolume}
                         />
-                    </SettingsSection>
-                    <SettingsSection title='GAMEPLAY'>
+                    </CardSection>
+                    <CardSectiontitle='GAMEPLAY'>
                         <SettingRow icon={<VibrationIcon />} label='Vibration' style={styles.switchRow}>
                             <ToggleSwitch
                                 value={isVibrationOn}
@@ -76,8 +76,8 @@ export default function SettingsScreen({ navigation }) {
                                 onValueChange={setIsNotificationsOn}
                             />
                         </SettingRow>
-                    </SettingsSection>
-                    <SettingsSection title='GENERAL'>
+                    </CardSection>
+                    <CardSectiontitle='GENERAL'>
                         <SettingRow icon={<GlobeIcon size={22} color={colors.actionText} />} label='Language'>
                             <Text style={styles.language}>English</Text>
                             <ForwardIcon size={18} color={colors.muted} />
@@ -90,7 +90,7 @@ export default function SettingsScreen({ navigation }) {
                         <SettingRow icon={<ShieldIcon />} label='Privacy & terms'>
                             <ForwardIcon size={18} color={colors.muted} />
                         </SettingRow>
-                    </SettingsSection>
+                    </CardSection>
                     <Text style={styles.version}>Version {Constants.expoConfig.version}</Text>
                 </ScrollView>
             </ScreenPanel>

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, fonts } from '../../styles/theme';
 
-export default function SettingsSection({ title, children }) {
+export default function CardSection({ title, children }) {
     return (
         <View style={styles.section}>
             <Text style={styles.title}>{title}</Text>
