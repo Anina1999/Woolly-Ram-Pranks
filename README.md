@@ -432,6 +432,8 @@
 <summary>Steps to add the Leaderboard behaviour</summary>
 
 - [x] Sort the players by best time or by wins with the tabs
+- [x] Load the leaderboard from Supabase and pull down to refresh it
+- [x] Highlight my row in the list and pin it only when I'm not ranked yet
 
 </details>
 

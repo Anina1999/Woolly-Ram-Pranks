@@ -8,10 +8,11 @@ import PodiumPlace from '../components/leaderboard/PodiumPlace';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SegmentTab from '../components/common/SegmentTab';
 
-import leaderboard from '../data/leaderboard';
-import profileStats from '../data/profileStats';
-
 import useProfileContext from '../contexts/profile-context/useProfileContext';
+
+import { EMPTY_STATS } from '../services';
+
+import useLeaderboardData from '../hooks/useLeaderboardData';
 
 import formatTime from '../utils/formatTime';
 import getSortedPlayers from '../utils/getSortedPlayers';
@@ -20,13 +21,16 @@ import { colors, fonts } from '../styles/theme';
 
 export default function LeaderboardScreen() {
     const { profile } = useProfileContext();
+    const { players, isLoading, reloadData } = useLeaderboardData();
     const [sortBy, setSortBy] = useState('time');
 
-    const me = { ...profile, ...profileStats };
     const isWins = sortBy === 'wins';
-    const sortedPlayers = getSortedPlayers(leaderboard.players, sortBy);
+    const sortedPlayers = getSortedPlayers(players, sortBy);
     const [first, second, third] = sortedPlayers;
     const otherPlayers = sortedPlayers.slice(3);
+
+    const isRanked = sortedPlayers.some((player) => player.id === profile.id);
+    const me = { ...profile, ...EMPTY_STATS };
 
     const getValue = (player) => (isWins ? `${player.wins} wins` : formatTime(player.bestTimeSeconds));
     const getDetail = (player) => (isWins ? `Best ${formatTime(player.bestTimeSeconds)}` : `${player.wins} wins`);
@@ -53,32 +57,37 @@ export default function LeaderboardScreen() {
                 />
             </View>
             <View style={styles.podium}>
-                <PodiumPlace player={second} place={2} value={getValue(second)} />
-                <PodiumPlace player={first} place={1} value={getValue(first)} />
-                <PodiumPlace player={third} place={3} value={getValue(third)} />
+                {second && <PodiumPlace player={second} place={2} value={getValue(second)} />}
+                {first && <PodiumPlace player={first} place={1} value={getValue(first)} />}
+                {third && <PodiumPlace player={third} place={3} value={getValue(third)} />}
             </View>
             <ScreenPanel>
                 <FlatList
                     data={otherPlayers}
                     keyExtractor={(player) => player.id}
                     contentContainerStyle={styles.list}
+                    refreshing={isLoading}
+                    onRefresh={reloadData}
                     renderItem={({ item, index }) => (
                         <LeaderboardRow
                             rank={index + 4}
                             player={item}
                             value={getValue(item)}
                             detail={getDetail(item)}
+                            isMe={item.id === profile.id}
                         />
                     )}
                 />
-                <LeaderboardRow
-                    rank={leaderboard.myRank}
-                    player={me}
-                    value={getValue(me)}
-                    detail={getDetail(me)}
-                    isMe={true}
-                    style={styles.myRow}
-                />
+                {!isRanked && (
+                    <LeaderboardRow
+                        rank='—'
+                        player={me}
+                        value={getValue(me)}
+                        detail={getDetail(me)}
+                        isMe={true}
+                        style={styles.myRow}
+                    />
+                )}
             </ScreenPanel>
         </SafeAreaView>
     );
