@@ -6,6 +6,7 @@ import GalleryIcon from '../icons/GalleryIcon';
 import GameButton from '../common/GameButton';
 import ModalPanel from '../common/ModalPanel';
 import PhotoOption from './PhotoOption';
+import Spinner from '../common/Spinner';
 
 import { colors, fonts } from '../../styles/theme';
 
@@ -42,6 +43,7 @@ export default function ChangePhotoSheet({
                             icon={<CameraIcon />}
                             title='Take a photo'
                             subtitle='Use your camera'
+                            isDisabled={isSaving}
                             onPress={onTakePhoto}
                         />
                         <View style={styles.divider} />
@@ -50,10 +52,16 @@ export default function ChangePhotoSheet({
                             variant='accent'
                             title='Choose from gallery'
                             subtitle='Pick a photo from your phone'
+                            isDisabled={isSaving}
                             onPress={onChooseFromGallery}
                         />
                     </View>
-                    {isSaving && <Text>Saving your photo…</Text>}
+                    {isSaving && (
+                        <View style={styles.saving}>
+                            <Spinner />
+                            <Text style={styles.savingText}>Saving your photo…</Text>
+                        </View>
+                    )}
                     {error !== '' && (
                         <View>
                             <FormError message={error} />
@@ -71,7 +79,7 @@ export default function ChangePhotoSheet({
                             )}
                         </View>
                     )}
-                    <GameButton title='Cancel' variant='danger' onPress={onClose} />
+                    <GameButton title='Cancel' variant='danger' isDisabled={isSaving} onPress={onClose} />
                 </>
             )}
         </ModalPanel>
@@ -129,5 +137,16 @@ const styles = StyleSheet.create({
         height: 2,
         marginHorizontal: 14,
         backgroundColor: colors.cardDivider,
+    },
+    saving: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 8,
+    },
+    savingText: {
+        fontFamily: fonts.bold,
+        fontSize: 14,
+        color: colors.muted,
     },
 });

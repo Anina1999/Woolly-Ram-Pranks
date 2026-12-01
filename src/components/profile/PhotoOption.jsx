@@ -4,13 +4,19 @@ import ForwardIcon from '../icons/ForwardIcon';
 
 import { colors, fonts } from '../../styles/theme';
 
-export default function PhotoOption({ icon, variant, title, subtitle, onPress }) {
+export default function PhotoOption({ icon, variant, title, subtitle, isDisabled, onPress }) {
     const isAccent = variant === 'accent';
 
     return (
         <Pressable
-            style={({ pressed }) => [styles.option, pressed && styles.optionPressed]}
+            style={({ pressed }) => [
+                styles.option,
+                pressed && styles.optionPressed,
+                isDisabled && styles.optionDisabled,
+            ]}
+            disabled={isDisabled}
             accessibilityRole='button'
+            accessibilityState={{ disabled: isDisabled }}
             onPress={onPress}
         >
             <View style={[styles.iconCircle, isAccent && styles.iconCircleAccent]}>{icon}</View>
@@ -33,6 +39,9 @@ const styles = StyleSheet.create({
     },
     optionPressed: {
         backgroundColor: colors.surfacePressed,
+    },
+    optionDisabled: {
+        opacity: 0.5,
     },
     iconCircle: {
         justifyContent: 'center',
