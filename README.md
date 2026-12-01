@@ -409,6 +409,16 @@
 
 </details>
 
+### Friends
+
+<details>
+<summary>Steps to add the Friends screen</summary>
+
+- [x] Add the Friends button with the requests count to Profile
+- [x] Add the Friends screen with my requests, my friends and the room each friend is in
+
+</details>
+
 ### Leaderboard
 
 <details>

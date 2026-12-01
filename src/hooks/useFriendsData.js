@@ -42,6 +42,7 @@ export default function useFriendsData(userId) {
 
     const friends = friendships.filter((friendship) => friendship.status === 'ACCEPTED');
     const friendIds = friends.map((friendship) => friendship.friend.id);
+    const requests = friendships.filter((friendship) => friendship.status === 'PENDING' && friendship.isIncoming);
 
-    return { friends, friendIds, isLoading, error, reloadFriends };
+    return { friends, friendIds, requests, isLoading, error, reloadFriends };
 }

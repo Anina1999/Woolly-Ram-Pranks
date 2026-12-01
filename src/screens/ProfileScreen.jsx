@@ -7,8 +7,10 @@ import CameraIcon from '../components/icons/CameraIcon';
 import ChangePhotoSheet from '../components/profile/ChangePhotoSheet';
 import ClockIcon from '../components/icons/ClockIcon';
 import FormError from '../components/common/FormError';
+import FriendsIcon from '../components/icons/FriendsIcon';
 import GameButton from '../components/common/GameButton';
 import GamepadIcon from '../components/icons/GamepadIcon';
+import IconButton from '../components/common/IconButton';
 import LogOutIcon from '../components/icons/LogOutIcon';
 import RamAvatar from '../components/characters/RamAvatar';
 import SceneBackground from '../components/common/SceneBackground';
@@ -17,6 +19,7 @@ import StatCard from '../components/profile/StatCard';
 import TrophyIcon from '../components/icons/TrophyIcon';
 
 import useAuthContext from '../contexts/auth-context/useAuthContext';
+import useFriendsContext from '../contexts/friends-context/useFriendsContext';
 import useProfileContext from '../contexts/profile-context/useProfileContext';
 
 import useLogOut from '../hooks/useLogOut';
@@ -34,9 +37,10 @@ const PHOTO_OPTIONS = {
     quality: 0.5,
 };
 
-export default function ProfileScreen() {
+export default function ProfileScreen({ navigation }) {
     const { user } = useAuthContext();
     const { profile, changeAvatar } = useProfileContext();
+    const { requests } = useFriendsContext();
     const { isLoggingOut, logOutError, handlePressLogOut } = useLogOut();
     const { stats, isLoading: isStatsLoading, error: statsError, reloadStats } = useMyStats(user.id);
     const [isPhotoSheetVisible, setIsPhotoSheetVisible] = useState(false);
@@ -47,6 +51,18 @@ export default function ProfileScreen() {
 
     const statsPlaceholder = statsError ? '—' : '…';
     const winRate = stats && stats.gamesPlayed > 0 ? Math.round((stats.wins / stats.gamesPlayed) * 100) : 0;
+
+    let friendsLabel = 'Friends';
+    if (requests.length === 1) {
+        friendsLabel = 'Friends, 1 new request';
+    }
+    if (requests.length > 1) {
+        friendsLabel = `Friends, ${requests.length} new requests`;
+    }
+
+    const handlePressFriends = () => {
+        navigation.navigate('Friends');
+    };
 
     const handlePressChangePhoto = () => {
         setIsPhotoSheetVisible(true);
@@ -170,7 +186,15 @@ export default function ProfileScreen() {
                 refreshControl={<RefreshControl refreshing={isStatsLoading} onRefresh={reloadStats} />}
             >
                 <ScreenPanel style={styles.panel} />
-                <Text style={styles.title}>Profile</Text>
+                <View style={styles.header}>
+                    <Text style={styles.title}>Profile</Text>
+                    <View>
+                        <IconButton accessibilityLabel={friendsLabel} onPress={handlePressFriends}>
+                            <FriendsIcon />
+                        </IconButton>
+                        {requests.length > 0 && <Text>{requests.length}</Text>}
+                    </View>
+                </View>
                 <View style={styles.hero}>
                     <View style={styles.avatarWrap}>
                         <View style={styles.avatarFrame}>
@@ -276,6 +300,12 @@ const styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
+    },
+    header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginRight: 16,
     },
     title: {
         marginTop: 8,

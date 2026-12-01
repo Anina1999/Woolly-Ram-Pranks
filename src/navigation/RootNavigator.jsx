@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AppNavigator from './AppNavigator';
 import AuthNavigator from './AuthNavigator';
 import CreateRoomScreen from '../screens/CreateRoomScreen';
+import FriendsScreen from '../screens/FriendsScreen';
 import LoadingScreen from '../screens/LoadingScreen';
 import ProfileErrorScreen from '../screens/ProfileErrorScreen';
 import WaitingRoomScreen from '../screens/WaitingRoomScreen';
@@ -45,6 +46,11 @@ export default function RootNavigator() {
                     <Stack.Screen
                         name='Settings'
                         component={SettingsScreen}
+                        options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                        name='Friends'
+                        component={FriendsScreen}
                         options={{ headerShown: false }}
                     />
                 </>
