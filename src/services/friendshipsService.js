@@ -16,3 +16,13 @@ export async function getFriendships() {
 
     return data;
 }
+
+export async function sendFriendRequest(profileId) {
+    const { data, error } = await supabase.rpc('send_friend_request', { p_addressee_id: profileId });
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}

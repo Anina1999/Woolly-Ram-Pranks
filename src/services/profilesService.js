@@ -31,6 +31,25 @@ export async function updateAvatarUrl(profileId, avatarUrl) {
     return data;
 }
 
+export async function searchProfiles(text, myId) {
+    // \, %, _ and * are special in ilike, so they are escaped to search for the typed text only
+    const pattern = `%${text.replace(/[\\%_*]/g, '\\$&')}%`;
+
+    const { data, error } = await supabase
+        .from('profiles')
+        .select('id, name:username, wool, bandana')
+        .ilike('username', pattern)
+        .neq('id', myId)
+        .order('username')
+        .limit(10);
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}
+
 export async function isUsernameTaken(username) {
     // In ilike _ means "any character", so it is escaped to match only a real _
     const pattern = username.replace(/_/g, '\\_');

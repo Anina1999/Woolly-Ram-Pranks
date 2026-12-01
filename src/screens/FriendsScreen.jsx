@@ -1,8 +1,9 @@
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import AddFriendIcon from '../components/icons/AddFriendIcon';
+import AddFriendSheet from '../components/friends/AddFriendSheet';
 import BackHeader from '../components/common/BackHeader';
 import CardSection from '../components/common/CardSection';
 import EmptyState from '../components/common/EmptyState';
@@ -18,21 +19,51 @@ import useFriendsContext from '../contexts/friends-context/useFriendsContext';
 import useProfileContext from '../contexts/profile-context/useProfileContext';
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
+import useFriendSearch from '../hooks/useFriendSearch';
 import useTryAgain from '../hooks/useTryAgain';
 
+import getFriendRequestErrorText from '../utils/getFriendRequestErrorText';
 import getFriendRoom from '../utils/getFriendRoom';
+import getFriendshipLabel from '../utils/getFriendshipLabel';
 
 import { colors, fonts } from '../styles/theme';
 
 export default function FriendsScreen({ navigation }) {
     const { profile } = useProfileContext();
-    const { friends, requests, isLoading, error, reloadFriends } = useFriendsContext();
+    const {
+        friends,
+        friendIds,
+        requests,
+        sentRequests,
+        isLoading,
+        error,
+        reloadFriends,
+        addFriend,
+    } = useFriendsContext();
     const { rooms, players, reloadData } = useRoomsContext();
+    const {
+        searchText,
+        setSearchText,
+        searchedText,
+        results,
+        isSearching,
+        searchError,
+        handleSearch,
+        resetSearch,
+    } = useFriendSearch(profile.id);
+    const [isAddVisible, setIsAddVisible] = useState(false);
+    const [addingId, setAddingId] = useState(null);
+    const [addError, setAddError] = useState('');
 
     const { isRetrying, handlePressTryAgain } = useTryAgain(reloadFriends);
     const isErrorShown = error !== null || isRetrying;
     const isFirstLoad = isLoading && friends.length === 0 && requests.length === 0 && !isRetrying;
     const isListShown = !isFirstLoad && !isErrorShown;
+
+    const shownResults = results.map((player) => ({
+        ...player,
+        label: getFriendshipLabel(player.id, friendIds, requests, sentRequests),
+    }));
 
     const handlePressBack = () => {
         navigation.goBack();
@@ -43,12 +74,45 @@ export default function FriendsScreen({ navigation }) {
         reloadData();
     };
 
+    const handlePressAdd = () => {
+        setIsAddVisible(true);
+    };
+
+    const handleCloseAdd = () => {
+        setIsAddVisible(false);
+        setAddError('');
+        resetSearch();
+    };
+
+    const handleChangeSearchText = (text) => {
+        setSearchText(text);
+        setAddError('');
+    };
+
+    const handleAddFriend = async (profileId) => {
+        if (addingId !== null) {
+            return;
+        }
+
+        setAddingId(profileId);
+        setAddError('');
+
+        try {
+            await addFriend(profileId);
+        } catch (addFriendError) {
+            setAddError(getFriendRequestErrorText(addFriendError));
+            await reloadFriends();
+        } finally {
+            setAddingId(null);
+        }
+    };
+
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
             <SceneBackground />
             <BackHeader onBack={handlePressBack}>
                 <Text style={styles.title}>Friends</Text>
-                <IconButton variant='primary' accessibilityLabel='Add friend'>
+                <IconButton variant='primary' accessibilityLabel='Add friend' onPress={handlePressAdd}>
                     <AddFriendIcon />
                 </IconButton>
             </BackHeader>
@@ -97,6 +161,20 @@ export default function FriendsScreen({ navigation }) {
                     </ScrollView>
                 )}
             </ScreenPanel>
+            <AddFriendSheet
+                visible={isAddVisible}
+                searchText={searchText}
+                searchedText={searchedText}
+                results={shownResults}
+                isSearching={isSearching}
+                searchError={searchError}
+                addingId={addingId}
+                addError={addError}
+                onChangeSearchText={handleChangeSearchText}
+                onSearch={handleSearch}
+                onAdd={handleAddFriend}
+                onClose={handleCloseAdd}
+            />
         </SafeAreaView>
     );
 }
