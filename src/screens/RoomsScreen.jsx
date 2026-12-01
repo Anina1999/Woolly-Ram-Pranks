@@ -22,8 +22,7 @@ import SceneBackground from '../components/common/SceneBackground';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SearchIcon from '../components/icons/SearchIcon';
 
-import friends from '../data/friends';
-
+import useFriendsContext from '../contexts/friends-context/useFriendsContext';
 import useProfileContext from '../contexts/profile-context/useProfileContext';
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
@@ -42,6 +41,7 @@ const SKELETON_OPACITIES = [1, 0.85, 0.7, 0.55, 0.4];
 export default function RoomsScreen({ navigation }) {
     const { profile } = useProfileContext();
     const { rooms, players, isLoading, error, reloadData } = useRoomsContext();
+    const { friendIds } = useFriendsContext();
     const [selectedFilter, setSelectedFilter] = useState('all');
     const [blockedRoom, setBlockedRoom] = useState(null);
     const [isJoining, setIsJoining] = useState(false);
@@ -57,7 +57,7 @@ export default function RoomsScreen({ navigation }) {
 
     const publicRooms = rooms.filter((room) => !room.isPrivate);
     const waitingRooms = publicRooms.filter((room) => room.status === 'WAITING');
-    const friendsRooms = publicRooms.filter((room) => friends.includes(room.host.name));
+    const friendsRooms = publicRooms.filter((room) => friendIds.includes(room.hostId));
     const privateRooms = rooms.filter((room) => room.isPrivate);
 
     const isFriendsFilter = selectedFilter === 'friends';
@@ -229,7 +229,7 @@ export default function RoomsScreen({ navigation }) {
                 room={item}
                 playerCount={roomPlayers.length}
                 isMyRoom={item.id === me?.roomId}
-                isFriend={!isFriendsFilter && friends.includes(item.host.name)}
+                isFriend={!isFriendsFilter && friendIds.includes(item.hostId)}
                 isJoining={item.id === joiningRoomId}
                 onPress={() => handlePressRoom(item)}
                 onPressDetails={() => handlePressDetails(item)}

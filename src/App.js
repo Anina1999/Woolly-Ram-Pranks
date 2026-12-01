@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import RootNavigator from './navigation/RootNavigator';
 
 import AuthProvider from './contexts/auth-context/AuthProvider';
+import FriendsProvider from './contexts/friends-context/FriendsProvider';
 import ProfileProvider from './contexts/profile-context/ProfileProvider';
 import RoomsProvider from './contexts/rooms-context/RoomsProvider';
 
@@ -23,9 +24,11 @@ export default function App() {
 			<AuthProvider>
 				<ProfileProvider>
 					<RoomsProvider>
-						<NavigationContainer>
-							<RootNavigator />
-						</NavigationContainer>
+						<FriendsProvider>
+							<NavigationContainer>
+								<RootNavigator />
+							</NavigationContainer>
+						</FriendsProvider>
 					</RoomsProvider>
 				</ProfileProvider>
 			</AuthProvider>
