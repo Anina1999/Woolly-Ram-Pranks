@@ -91,6 +91,7 @@ grant insert, delete on rooms to authenticated;
 grant update (host_id, is_private, max_players, difficulty) on rooms to authenticated;
 grant insert, delete on room_players to authenticated;
 grant update (is_ready) on room_players to authenticated;
+grant update (avatar_url) on profiles to authenticated;
 
 create policy "Players can create rooms they host"
     on rooms for insert
@@ -146,6 +147,13 @@ create policy "Players can change their own ready"
                 and rooms.host_id <> room_players.profile_id
         )
     );
+
+-- Only my own profile row; the column grant above lets only avatar_url change
+create policy "Players can update their own profile"
+    on profiles for update
+    to authenticated
+    using (id = (select auth.uid()))
+    with check (id = (select auth.uid()));
 
 -- Joins a room by id (public rooms) or by code (any room; with p_room_id the code must be that room's) and returns the room id.
 -- The player is always the logged-in one (auth.uid()), so nobody can add someone else.
