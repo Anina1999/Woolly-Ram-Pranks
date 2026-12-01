@@ -58,17 +58,31 @@ create table game_results (
     created_at timestamptz not null default now()
 );
 
+-- A friend request is PENDING until the other player accepts it; Decline and Remove delete the row
+create table friendships (
+    id uuid primary key default gen_random_uuid(),
+    requester_id uuid not null references profiles (id) on delete cascade,
+    addressee_id uuid not null references profiles (id) on delete cascade,
+    status text not null default 'PENDING' check (status in ('PENDING', 'ACCEPTED')),
+    created_at timestamptz not null default now(),
+    check (requester_id <> addressee_id)
+);
+
+-- One friendship per pair, whichever way the request was sent
+create unique index friendships_pair_key on friendships (least(requester_id, addressee_id), greatest(requester_id, addressee_id));
+
 alter table profiles enable row level security;
 alter table rooms enable row level security;
 alter table room_players enable row level security;
 alter table room_codes enable row level security;
 alter table game_results enable row level security;
+alter table friendships enable row level security;
 
 -- Supabase gives anon and authenticated all rights on new tables, so take them back and grant only what is needed
-revoke all on profiles, rooms, room_players, room_codes, game_results from anon, authenticated;
+revoke all on profiles, rooms, room_players, room_codes, game_results, friendships from anon, authenticated;
 
 grant select on profiles, rooms, room_players to anon, authenticated;
-grant select on room_codes, game_results to authenticated;
+grant select on room_codes, game_results, friendships to authenticated;
 
 create policy "Everyone can read profiles"
     on profiles for select
@@ -100,6 +114,11 @@ create policy "Players can read game results"
     to authenticated
     using (true);
 
+create policy "Players can read their own friendships"
+    on friendships for select
+    to authenticated
+    using ((select auth.uid()) in (requester_id, addressee_id));
+
 -- Stats of every player who finished at least one game (security_invoker: the view uses the reader's rights and RLS).
 -- best_time_seconds counts only won games, so it is null for a player without a win.
 create view player_stats with (security_invoker = true) as
@@ -125,6 +144,8 @@ grant update (host_id, is_private, max_players, difficulty) on rooms to authenti
 grant insert, delete on room_players to authenticated;
 grant update (is_ready) on room_players to authenticated;
 grant update (avatar_url) on profiles to authenticated;
+grant insert (requester_id, addressee_id), delete on friendships to authenticated;
+grant update (status) on friendships to authenticated;
 
 create policy "Players can create rooms they host"
     on rooms for insert
@@ -187,6 +208,25 @@ create policy "Players can update their own profile"
     to authenticated
     using (id = (select auth.uid()))
     with check (id = (select auth.uid()));
+
+-- A request is always sent as me; the column grant leaves status at its default PENDING
+create policy "Players can send friend requests"
+    on friendships for insert
+    to authenticated
+    with check (requester_id = (select auth.uid()));
+
+-- Only the player who got the request can accept it, and only from PENDING to ACCEPTED
+create policy "Players can accept requests sent to them"
+    on friendships for update
+    to authenticated
+    using (addressee_id = (select auth.uid()) and status = 'PENDING')
+    with check (status = 'ACCEPTED');
+
+-- Decline, cancel and Remove friend are all a delete, by either of the two players
+create policy "Players can delete their own friendships"
+    on friendships for delete
+    to authenticated
+    using ((select auth.uid()) in (requester_id, addressee_id));
 
 -- Joins a room by id (public rooms) or by code (any room; with p_room_id the code must be that room's) and returns the room id.
 -- The player is always the logged-in one (auth.uid()), so nobody can add someone else.
