@@ -44,3 +44,25 @@ from (
 ) as sample (room, username, is_ready, minutes_ago)
 join rooms on rooms.name = sample.room
 join profiles on profiles.username = sample.username;
+
+-- Sample finished games: the first games are wins (best time, then 2 s slower each), the rest are losses at the 5:00 time limit
+insert into game_results (profile_id, is_win, duration_seconds)
+select
+    profiles.id,
+    games.number <= sample.wins,
+    case when games.number <= sample.wins then sample.best_time_seconds + (games.number - 1) * 2 else 300 end
+from (
+    values
+        ('Mutton_Mo', 64, 36, 129),
+        ('Curly', 47, 25, 141),
+        ('Hornsby', 42, 30, 153),
+        ('Fleecy', 51, 34, 156),
+        ('Lambo', 38, 22, 159),
+        ('Shearlock', 33, 27, 161),
+        ('Woolverine', 30, 20, 164),
+        ('Baabara', 28, 22, 165),
+        ('Bramble', 27, 15, 168),
+        ('Baarnaby', 12, 18, 175)
+) as sample (username, wins, losses, best_time_seconds)
+join profiles on profiles.username = sample.username
+cross join lateral generate_series(1, sample.wins + sample.losses) as games (number);

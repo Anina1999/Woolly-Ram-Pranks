@@ -49,16 +49,26 @@ create table room_codes (
     code text not null unique default generate_room_code()
 );
 
+-- One row for every game a player finished, the history behind the Leaderboard and the Profile stats
+create table game_results (
+    id uuid primary key default gen_random_uuid(),
+    profile_id uuid not null references profiles (id) on delete cascade,
+    is_win boolean not null,
+    duration_seconds int not null check (duration_seconds > 0),
+    created_at timestamptz not null default now()
+);
+
 alter table profiles enable row level security;
 alter table rooms enable row level security;
 alter table room_players enable row level security;
 alter table room_codes enable row level security;
+alter table game_results enable row level security;
 
 -- Supabase gives anon and authenticated all rights on new tables, so take them back and grant only what is needed
-revoke all on profiles, rooms, room_players, room_codes from anon, authenticated;
+revoke all on profiles, rooms, room_players, room_codes, game_results from anon, authenticated;
 
 grant select on profiles, rooms, room_players to anon, authenticated;
-grant select on room_codes to authenticated;
+grant select on room_codes, game_results to authenticated;
 
 create policy "Everyone can read profiles"
     on profiles for select
@@ -84,6 +94,29 @@ create policy "Players can read the code of their room"
             where room_players.room_id = room_codes.room_id and room_players.profile_id = (select auth.uid())
         )
     );
+
+create policy "Players can read game results"
+    on game_results for select
+    to authenticated
+    using (true);
+
+-- Stats of every player who finished at least one game (security_invoker: the view uses the reader's rights and RLS).
+-- best_time_seconds counts only won games, so it is null for a player without a win.
+create view player_stats with (security_invoker = true) as
+select
+    profiles.id,
+    profiles.username,
+    profiles.wool,
+    profiles.bandana,
+    count(*)::int as games_played,
+    (count(*) filter (where game_results.is_win))::int as wins,
+    min(game_results.duration_seconds) filter (where game_results.is_win) as best_time_seconds
+from game_results
+join profiles on profiles.id = game_results.profile_id
+group by profiles.id;
+
+revoke all on player_stats from anon, authenticated;
+grant select on player_stats to authenticated;
 
 -- Write rights only for logged-in players (anon can only read), and only on their own rows.
 -- auth.uid() is the logged-in player; it is wrapped in select so Postgres runs it once per query, not once per row.
