@@ -29,6 +29,8 @@ import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
 import { joinRoom, joinRoomByCode } from '../services';
 
+import useTryAgain from '../hooks/useTryAgain';
+
 import getDifficulty from '../utils/getDifficulty';
 import getJoinErrorText from '../utils/getJoinErrorText';
 import getRoomPlayers from '../utils/getRoomPlayers';
@@ -49,7 +51,9 @@ export default function RoomsScreen({ navigation }) {
     const [isSearchVisible, setIsSearchVisible] = useState(false);
     const [codeError, setCodeError] = useState('');
 
-    const isFirstLoad = isLoading && rooms.length === 0;
+    const { isRetrying, handlePressTryAgain } = useTryAgain(reloadData);
+    const isErrorShown = error !== null || isRetrying;
+    const isFirstLoad = isLoading && rooms.length === 0 && !isRetrying;
 
     const publicRooms = rooms.filter((room) => !room.isPrivate);
     const waitingRooms = publicRooms.filter((room) => room.status === 'WAITING');
@@ -298,16 +302,17 @@ export default function RoomsScreen({ navigation }) {
                         ))}
                     </View>
                 )}
-                {error && (
+                {isErrorShown && (
                     <LoadError
                         wool={profile.wool}
                         bandana={profile.bandana}
                         title="Couldn't load rooms"
                         text="The farm's signal got tangled in a fence. Check your connection."
-                        onPressTryAgain={reloadData}
+                        isLoading={isRetrying}
+                        onPressTryAgain={handlePressTryAgain}
                     />
                 )}
-                {!isFirstLoad && !error && (
+                {!isFirstLoad && !isErrorShown && (
                     <FlatList
                         data={shownRooms}
                         keyExtractor={(room) => room.id}
@@ -329,7 +334,7 @@ export default function RoomsScreen({ navigation }) {
                         }
                     />
                 )}
-                {!error && (
+                {!isErrorShown && (
                     <View style={styles.bottomBar}>
                         <GameButton
                             title='Find a room'

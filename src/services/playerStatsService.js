@@ -19,3 +19,17 @@ export async function getPlayerStats() {
 
     return data;
 }
+
+export async function getMyStats(profileId) {
+    const { data, error } = await supabase
+        .from('player_stats')
+        .select(STATS_FIELDS)
+        .eq('id', profileId)
+        .maybeSingle();
+
+    if (error) {
+        throw error;
+    }
+
+    return data ?? EMPTY_STATS;
+}

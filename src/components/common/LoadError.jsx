@@ -6,13 +6,19 @@ import RefreshIcon from '../icons/RefreshIcon';
 
 import { colors, fonts } from '../../styles/theme';
 
-export default function LoadError({ wool, bandana, title, text, onPressTryAgain }) {
+export default function LoadError({ wool, bandana, title, text, isLoading, onPressTryAgain }) {
     return (
         <View style={styles.container}>
             <Ram wool={wool} bandana={bandana} pose='dizzy' size={150} />
             <Text style={styles.title}>{title}</Text>
             <Text style={styles.text}>{text}</Text>
-            <GameButton title='Try again' style={styles.tryAgain} onPress={onPressTryAgain}>
+            <GameButton
+                title='Try again'
+                isLoading={isLoading}
+                loadingTitle='Trying…'
+                style={styles.tryAgain}
+                onPress={onPressTryAgain}
+            >
                 <RefreshIcon />
             </GameButton>
         </View>

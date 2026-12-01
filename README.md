@@ -404,6 +404,7 @@
 - [x] Add style to the camera access message and Open settings
 - [x] Add the scene background to Profile
 - [x] Show zero stats until games are saved
+- [x] Load my stats from Supabase and pull down to refresh them
 
 </details>
 
@@ -435,6 +436,7 @@
 - [x] Load the leaderboard from Supabase and pull down to refresh it
 - [x] Highlight my row in the list and pin it only when I'm not ranked yet
 - [x] Show loading, error and empty states in the Leaderboard
+- [x] Keep the error on screen with Trying… while Try again reloads Rooms and the Leaderboard
 
 </details>
 

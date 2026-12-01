@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 
@@ -16,12 +16,11 @@ import ScreenPanel from '../components/common/ScreenPanel';
 import StatCard from '../components/profile/StatCard';
 import TrophyIcon from '../components/icons/TrophyIcon';
 
-import profileStats from '../data/profileStats';
-
 import useAuthContext from '../contexts/auth-context/useAuthContext';
 import useProfileContext from '../contexts/profile-context/useProfileContext';
 
 import useLogOut from '../hooks/useLogOut';
+import useMyStats from '../hooks/useMyStats';
 
 import formatTime from '../utils/formatTime';
 import getBandanaName from '../utils/getBandanaName';
@@ -39,14 +38,15 @@ export default function ProfileScreen() {
     const { user } = useAuthContext();
     const { profile, changeAvatar } = useProfileContext();
     const { isLoggingOut, logOutError, handlePressLogOut } = useLogOut();
+    const { stats, isLoading: isStatsLoading, error: statsError, reloadStats } = useMyStats(user.id);
     const [isPhotoSheetVisible, setIsPhotoSheetVisible] = useState(false);
     const [isSavingPhoto, setIsSavingPhoto] = useState(false);
     const [photoError, setPhotoError] = useState('');
     const [canOpenSettings, setCanOpenSettings] = useState(false);
     const [isCameraInfoVisible, setIsCameraInfoVisible] = useState(false);
 
-    const { gamesPlayed, wins, bestTimeSeconds } = profileStats;
-    const winRate = gamesPlayed > 0 ? Math.round((wins / gamesPlayed) * 100) : 0;
+    const statsPlaceholder = statsError ? '—' : '…';
+    const winRate = stats && stats.gamesPlayed > 0 ? Math.round((stats.wins / stats.gamesPlayed) * 100) : 0;
 
     const handlePressChangePhoto = () => {
         setIsPhotoSheetVisible(true);
@@ -165,7 +165,10 @@ export default function ProfileScreen() {
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
             <SceneBackground />
-            <ScrollView contentContainerStyle={styles.content}>
+            <ScrollView
+                contentContainerStyle={styles.content}
+                refreshControl={<RefreshControl refreshing={isStatsLoading} onRefresh={reloadStats} />}
+            >
                 <ScreenPanel style={styles.panel} />
                 <Text style={styles.title}>Profile</Text>
                 <View style={styles.hero}>
@@ -197,17 +200,30 @@ export default function ProfileScreen() {
                     </View>
                 </View>
                 <View style={styles.stats}>
-                    <StatCard icon={<GamepadIcon />} value={gamesPlayed} label='Games played' />
-                    <StatCard icon={<TrophyIcon />} value={wins} label='Wins' />
-                    <StatCard icon={<ClockIcon />} value={formatTime(bestTimeSeconds)} label='Best time' />
+                    <StatCard
+                        icon={<GamepadIcon />}
+                        value={stats ? stats.gamesPlayed : statsPlaceholder}
+                        label='Games played'
+                    />
+                    <StatCard icon={<TrophyIcon />} value={stats ? stats.wins : statsPlaceholder} label='Wins' />
+                    <StatCard
+                        icon={<ClockIcon />}
+                        value={stats ? formatTime(stats.bestTimeSeconds) : statsPlaceholder}
+                        label='Best time'
+                    />
                 </View>
+                {statsError && (
+                    <View style={styles.statsError}>
+                        <FormError message="Couldn't load your stats. Pull down to try again." />
+                    </View>
+                )}
                 <View style={styles.infoCard}>
                     <View style={styles.infoRow}>
                         <Text style={styles.infoLabel}>Win rate</Text>
                         <View style={styles.winRateTrack}>
                             <View style={[styles.winRateFill, { width: `${winRate}%` }]} />
                         </View>
-                        <Text style={styles.winRate}>{winRate}%</Text>
+                        <Text style={styles.winRate}>{stats ? `${winRate}%` : statsPlaceholder}</Text>
                     </View>
                     <View style={styles.divider} />
                     <View style={styles.infoRow}>
@@ -333,6 +349,10 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         gap: 10,
         marginTop: 58,
+        marginHorizontal: 16,
+    },
+    statsError: {
+        marginTop: 10,
         marginHorizontal: 16,
     },
     infoCard: {

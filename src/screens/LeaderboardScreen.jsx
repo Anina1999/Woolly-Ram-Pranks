@@ -16,6 +16,7 @@ import useProfileContext from '../contexts/profile-context/useProfileContext';
 import { EMPTY_STATS } from '../services';
 
 import useLeaderboardData from '../hooks/useLeaderboardData';
+import useTryAgain from '../hooks/useTryAgain';
 
 import formatTime from '../utils/formatTime';
 import getSortedPlayers from '../utils/getSortedPlayers';
@@ -27,8 +28,10 @@ export default function LeaderboardScreen() {
     const { players, isLoading, error, reloadData } = useLeaderboardData();
     const [sortBy, setSortBy] = useState('time');
 
-    const isFirstLoad = isLoading && players.length === 0;
-    const isListShown = !isFirstLoad && !error;
+    const { isRetrying, handlePressTryAgain } = useTryAgain(reloadData);
+    const isErrorShown = error !== null || isRetrying;
+    const isFirstLoad = isLoading && players.length === 0 && !isRetrying;
+    const isListShown = !isFirstLoad && !isErrorShown;
     const isWins = sortBy === 'wins';
     const sortedPlayers = getSortedPlayers(players, sortBy);
     const [first, second, third] = sortedPlayers;
@@ -68,13 +71,14 @@ export default function LeaderboardScreen() {
             </View>
             <ScreenPanel>
                 {isFirstLoad && <LoadingMessage text='Counting the wins…' style={styles.loading} />}
-                {error && (
+                {isErrorShown && (
                     <LoadError
                         wool={profile.wool}
                         bandana={profile.bandana}
                         title="Couldn't load the leaderboard"
                         text="The farm's signal got tangled in a fence. Check your connection."
-                        onPressTryAgain={reloadData}
+                        isLoading={isRetrying}
+                        onPressTryAgain={handlePressTryAgain}
                     />
                 )}
                 {isListShown && (
