@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import BottomSheet from '../common/BottomSheet';
 import CameraIcon from '../icons/CameraIcon';
 import FormError from '../common/FormError';
 import GalleryIcon from '../icons/GalleryIcon';
 import GameButton from '../common/GameButton';
-import ModalPanel from '../common/ModalPanel';
 import PhotoOption from './PhotoOption';
 import Spinner from '../common/Spinner';
 
@@ -24,8 +24,7 @@ export default function ChangePhotoSheet({
     onClose,
 }) {
     return (
-        <ModalPanel visible={visible} variant='sheet' onClose={onClose} style={styles.sheet}>
-            <View style={styles.handle} />
+        <BottomSheet visible={visible} onClose={onClose}>
             {isCameraInfoVisible ? (
                 <>
                     <Text style={styles.title}>Camera access</Text>
@@ -82,23 +81,11 @@ export default function ChangePhotoSheet({
                     <GameButton title='Cancel' variant='danger' isDisabled={isSaving} onPress={onClose} />
                 </>
             )}
-        </ModalPanel>
+        </BottomSheet>
     );
 }
 
 const styles = StyleSheet.create({
-    sheet: {
-        gap: 14,
-        paddingTop: 10,
-        paddingBottom: 24,
-    },
-    handle: {
-        alignSelf: 'center',
-        width: 44,
-        height: 5,
-        borderRadius: 3,
-        backgroundColor: colors.sheetHandle,
-    },
     title: {
         fontFamily: fonts.display,
         fontSize: 24,
