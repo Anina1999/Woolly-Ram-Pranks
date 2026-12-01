@@ -238,3 +238,25 @@ $$;
 create trigger on_auth_user_created
     after insert on auth.users
     for each row execute function handle_new_user();
+
+-- Profile photos: a public bucket, so the photo URL works in the app without signing.
+-- Every player has one file, <user id>/avatar.jpg, and can write only that file.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 5242880, array['image/jpeg', 'image/png', 'image/webp']);
+
+create policy "Players can upload their own photo"
+    on storage.objects for insert
+    to authenticated
+    with check (bucket_id = 'avatars' and name = (select auth.uid())::text || '/avatar.jpg');
+
+-- Replacing a file (upsert) also needs select and update rights, not only insert
+create policy "Players can see their own photo file"
+    on storage.objects for select
+    to authenticated
+    using (bucket_id = 'avatars' and name = (select auth.uid())::text || '/avatar.jpg');
+
+create policy "Players can replace their own photo"
+    on storage.objects for update
+    to authenticated
+    using (bucket_id = 'avatars' and name = (select auth.uid())::text || '/avatar.jpg')
+    with check (bucket_id = 'avatars' and name = (select auth.uid())::text || '/avatar.jpg');
