@@ -425,6 +425,7 @@
 
 - [x] Open the Add a friend window and search the players by username
 - [x] Send a friend request with Add
+- [x] Add style to the Add a friend window
 
 </details>
 

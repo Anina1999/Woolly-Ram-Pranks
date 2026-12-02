@@ -14,7 +14,7 @@ export default function RequestRow({ friend }) {
                 <Text style={styles.name} numberOfLines={1}>{friend.name}</Text>
                 <Text style={styles.subtitle}>Wants to be friends</Text>
             </View>
-            <IconButton icon='x' size='small' accessibilityLabel={`Decline ${friend.name}`} />
+            <IconButton icon='x' size='small' variant='light' accessibilityLabel={`Decline ${friend.name}`} />
             <GameButton title='Accept' size='small' />
         </View>
     );

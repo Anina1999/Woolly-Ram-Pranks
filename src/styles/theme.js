@@ -174,6 +174,7 @@ export const colors = {
     requestsTitle: '#A12A1F',
     requestBadgeText: '#FFFFFF',
     friendInRoomText: '#2F6E29',
+    sentLabel: '#2F6E29',
     linkText: '#24601F',
     signText: '#FBF3E2',
     ribbonText: '#FFFFFF',

@@ -6,6 +6,7 @@ import { colors } from '../../styles/theme';
 export default function IconButton({ icon, size, variant, isDisabled, accessibilityLabel, onPress, children }) {
     const isSmall = size === 'small';
     const isPrimary = variant === 'primary';
+    const isLight = variant === 'light';
 
     return (
         <Pressable
@@ -13,6 +14,7 @@ export default function IconButton({ icon, size, variant, isDisabled, accessibil
                 styles.button,
                 isSmall && styles.buttonSmall,
                 isPrimary && styles.buttonPrimary,
+                isLight && styles.buttonLight,
                 isDisabled && styles.buttonDisabled,
             ]}
             disabled={isDisabled}
@@ -54,6 +56,10 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.35,
         shadowRadius: 0,
         elevation: 3,
+    },
+    buttonLight: {
+        borderColor: colors.cardBorder,
+        backgroundColor: colors.card,
     },
     buttonDisabled: {
         borderColor: colors.disabledButtonEdge,
