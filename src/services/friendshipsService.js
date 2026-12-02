@@ -18,13 +18,20 @@ export async function getFriendships() {
 }
 
 export async function acceptFriendRequest(friendshipId) {
-    const { error } = await supabase
+    const { data, error } = await supabase
         .from('friendships')
         .update({ status: 'ACCEPTED' })
-        .eq('id', friendshipId);
+        .eq('id', friendshipId)
+        .select('id');
 
     if (error) {
         throw error;
+    }
+
+    if (data.length === 0) {
+        const goneError = new Error('This friend request is gone.');
+        goneError.code = 'REQUEST_GONE';
+        throw goneError;
     }
 }
 

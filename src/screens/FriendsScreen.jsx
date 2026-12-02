@@ -24,6 +24,7 @@ import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 import useFriendSearch from '../hooks/useFriendSearch';
 import useTryAgain from '../hooks/useTryAgain';
 
+import getAnswerRequestErrorText from '../utils/getAnswerRequestErrorText';
 import getFriendRequestErrorText from '../utils/getFriendRequestErrorText';
 import getFriendRoom from '../utils/getFriendRoom';
 import getFriendshipLabel from '../utils/getFriendshipLabel';
@@ -115,7 +116,10 @@ export default function FriendsScreen({ navigation }) {
             await addFriend(profileId);
         } catch (addFriendError) {
             setAddError(getFriendRequestErrorText(addFriendError));
-            await reloadFriends();
+
+            if (addFriendError.code) {
+                await reloadFriends();
+            }
         } finally {
             setAddingId(null);
         }
@@ -135,8 +139,12 @@ export default function FriendsScreen({ navigation }) {
             } else {
                 await removeFriendship(friendshipId);
             }
-        } catch {
-            setRequestError("Couldn't answer the request. Check your connection and try again.");
+        } catch (answerError) {
+            setRequestError(getAnswerRequestErrorText(answerError));
+
+            if (answerError.code) {
+                await reloadFriends();
+            }
         } finally {
             setRequestAction(null);
         }

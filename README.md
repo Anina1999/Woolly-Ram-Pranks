@@ -436,6 +436,7 @@
 <summary>Steps to answer friend requests</summary>
 
 - [x] Accept or decline a friend request
+- [x] Tell me when a request I accept is already gone
 
 </details>
 
