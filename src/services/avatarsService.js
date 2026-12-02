@@ -19,6 +19,5 @@ export async function uploadAvatar(userId, photo) {
 
     const { data } = supabase.storage.from('avatars').getPublicUrl(path);
 
-    // The file name never changes, so ?v makes a new address and the phone doesn't show the old cached photo
     return `${data.publicUrl}?v=${Date.now()}`;
 }

@@ -50,7 +50,7 @@ export default function FriendsScreen({ navigation }) {
         searchError,
         handleSearch,
         resetSearch,
-    } = useFriendSearch(profile.id);
+    } = useFriendSearch(profile.id, friendIds);
     const [isAddVisible, setIsAddVisible] = useState(false);
     const [addingId, setAddingId] = useState(null);
     const [addError, setAddError] = useState('');

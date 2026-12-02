@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { searchProfiles } from '../services';
 
-export default function useFriendSearch(myId) {
+export default function useFriendSearch(myId, friendIds) {
     const [searchText, setSearchText] = useState('');
     const [searchedText, setSearchedText] = useState('');
     const [results, setResults] = useState([]);
@@ -20,7 +20,7 @@ export default function useFriendSearch(myId) {
         setSearchError('');
 
         try {
-            const foundPlayers = await searchProfiles(text, myId);
+            const foundPlayers = await searchProfiles(text, [myId, ...friendIds]);
             setResults(foundPlayers);
             setSearchedText(text);
         } catch {

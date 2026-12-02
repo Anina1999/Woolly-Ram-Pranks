@@ -8,7 +8,6 @@ export default function getSortedPlayers(players, sortBy) {
             if (a.bestTimeSeconds === b.bestTimeSeconds) {
                 return 0;
             }
-            // A player without a win has no best time, so they go to the end
             if (a.bestTimeSeconds === null) {
                 return 1;
             }

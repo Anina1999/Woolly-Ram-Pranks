@@ -110,7 +110,6 @@ const styles = StyleSheet.create({
     },
     slider: {
         height: 28,
-        // Android's slider has 16 dp of its own padding on each side, so the margins make up for it
         marginLeft: 32,
         marginRight: -8,
     },
