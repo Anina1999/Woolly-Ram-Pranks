@@ -3,9 +3,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MoreIcon from '../icons/MoreIcon';
 import RamAvatar from '../characters/RamAvatar';
 
+import getFriendRoomText from '../../utils/getFriendRoomText';
+
 import { colors, fonts } from '../../styles/theme';
 
-export default function FriendRow({ friend, room }) {
+export default function FriendRow({ friend, room, onPressMore }) {
     const isInRoom = room !== null;
 
     return (
@@ -13,14 +15,13 @@ export default function FriendRow({ friend, room }) {
             <RamAvatar wool={friend.wool} bandana={friend.bandana} size={44} style={styles.avatar} />
             <View style={styles.texts}>
                 <Text style={styles.name} numberOfLines={1}>{friend.name}</Text>
-                <Text style={[styles.subtitle, isInRoom && styles.subtitleInRoom]}>
-                    {isInRoom ? `In a room · ${room.playerCount}/${room.maxPlayers}` : 'Not in a room'}
-                </Text>
+                <Text style={[styles.subtitle, isInRoom && styles.subtitleInRoom]}>{getFriendRoomText(room)}</Text>
             </View>
             <Pressable
                 style={styles.moreButton}
                 accessibilityRole='button'
                 accessibilityLabel={`More options for ${friend.name}`}
+                onPress={onPressMore}
             >
                 <MoreIcon />
             </Pressable>

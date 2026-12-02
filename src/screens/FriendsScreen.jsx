@@ -8,6 +8,7 @@ import BackHeader from '../components/common/BackHeader';
 import CardSection from '../components/common/CardSection';
 import EmptyState from '../components/common/EmptyState';
 import FormError from '../components/common/FormError';
+import FriendMenuSheet from '../components/friends/FriendMenuSheet';
 import FriendRow from '../components/friends/FriendRow';
 import IconButton from '../components/common/IconButton';
 import LoadError from '../components/common/LoadError';
@@ -59,6 +60,9 @@ export default function FriendsScreen({ navigation }) {
     const [addError, setAddError] = useState('');
     const [requestAction, setRequestAction] = useState(null);
     const [requestError, setRequestError] = useState('');
+    const [menuFriendship, setMenuFriendship] = useState(null);
+    const [isRemoving, setIsRemoving] = useState(false);
+    const [removeError, setRemoveError] = useState('');
 
     const { isRetrying, handlePressTryAgain } = useTryAgain(reloadFriends);
     const isErrorShown = error !== null || isRetrying;
@@ -146,6 +150,37 @@ export default function FriendsScreen({ navigation }) {
         answerRequest(friendshipId, 'decline');
     };
 
+    const handlePressMore = (friendship) => {
+        setMenuFriendship(friendship);
+        setRemoveError('');
+    };
+
+    const handleCloseMenu = () => {
+        if (isRemoving) {
+            return;
+        }
+
+        setMenuFriendship(null);
+    };
+
+    const handleRemoveFriend = async () => {
+        if (isRemoving) {
+            return;
+        }
+
+        setIsRemoving(true);
+        setRemoveError('');
+
+        try {
+            await removeFriendship(menuFriendship.id);
+            setMenuFriendship(null);
+        } catch {
+            setRemoveError("Couldn't remove your friend. Check your connection and try again.");
+        } finally {
+            setIsRemoving(false);
+        }
+    };
+
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
             <SceneBackground />
@@ -198,6 +233,7 @@ export default function FriendsScreen({ navigation }) {
                                         <FriendRow
                                             friend={friendship.friend}
                                             room={getFriendRoom(friendship.friend.id, rooms, players)}
+                                            onPressMore={() => handlePressMore(friendship)}
                                         />
                                     </Fragment>
                                 ))}
@@ -221,6 +257,14 @@ export default function FriendsScreen({ navigation }) {
                 onSearch={handleSearch}
                 onAdd={handleAddFriend}
                 onClose={handleCloseAdd}
+            />
+            <FriendMenuSheet
+                friendship={menuFriendship}
+                room={menuFriendship && getFriendRoom(menuFriendship.friend.id, rooms, players)}
+                isRemoving={isRemoving}
+                removeError={removeError}
+                onRemove={handleRemoveFriend}
+                onClose={handleCloseMenu}
             />
         </SafeAreaView>
     );

@@ -437,6 +437,13 @@
 
 </details>
 
+<details>
+<summary>Steps to remove a friend</summary>
+
+- [x] Open the friend menu with the dots and remove a friend
+
+</details>
+
 ### Leaderboard
 
 <details>
