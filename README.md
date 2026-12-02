@@ -441,6 +441,7 @@
 <summary>Steps to remove a friend</summary>
 
 - [x] Open the friend menu with the dots and remove a friend
+- [x] Style friend menu
 
 </details>
 
