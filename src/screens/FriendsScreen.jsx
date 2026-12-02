@@ -62,6 +62,7 @@ export default function FriendsScreen({ navigation }) {
     const [requestAction, setRequestAction] = useState(null);
     const [requestError, setRequestError] = useState('');
     const [menuFriendship, setMenuFriendship] = useState(null);
+    const [isMenuVisible, setIsMenuVisible] = useState(false);
     const [isRemoving, setIsRemoving] = useState(false);
     const [removeError, setRemoveError] = useState('');
 
@@ -160,6 +161,7 @@ export default function FriendsScreen({ navigation }) {
 
     const handlePressMore = (friendship) => {
         setMenuFriendship(friendship);
+        setIsMenuVisible(true);
         setRemoveError('');
     };
 
@@ -168,7 +170,7 @@ export default function FriendsScreen({ navigation }) {
             return;
         }
 
-        setMenuFriendship(null);
+        setIsMenuVisible(false);
     };
 
     const handleRemoveFriend = async () => {
@@ -181,7 +183,7 @@ export default function FriendsScreen({ navigation }) {
 
         try {
             await removeFriendship(menuFriendship.id);
-            setMenuFriendship(null);
+            setIsMenuVisible(false);
         } catch {
             setRemoveError("Couldn't remove your friend. Check your connection and try again.");
         } finally {
@@ -267,6 +269,7 @@ export default function FriendsScreen({ navigation }) {
                 onClose={handleCloseAdd}
             />
             <FriendMenuSheet
+                visible={isMenuVisible}
                 friendship={menuFriendship}
                 room={menuFriendship && getFriendRoom(menuFriendship.friend.id, rooms, players)}
                 isRemoving={isRemoving}

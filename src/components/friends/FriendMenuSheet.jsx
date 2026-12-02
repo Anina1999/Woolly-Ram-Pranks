@@ -11,9 +11,9 @@ import getFriendRoomText from '../../utils/getFriendRoomText';
 
 import { colors, fonts } from '../../styles/theme';
 
-export default function FriendMenuSheet({ friendship, room, isRemoving, removeError, onRemove, onClose }) {
+export default function FriendMenuSheet({ visible, friendship, room, isRemoving, removeError, onRemove, onClose }) {
     return (
-        <BottomSheet visible={friendship !== null} onClose={onClose}>
+        <BottomSheet visible={visible} onClose={onClose}>
             {friendship && (
                 <>
                     <View style={styles.header}>
