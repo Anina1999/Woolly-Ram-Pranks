@@ -13,8 +13,6 @@ import Panel from '../components/common/Panel';
 import SceneBackground from '../components/common/SceneBackground';
 import ToggleSwitch from '../components/common/ToggleSwitch';
 
-import newRoom from '../data/newRoom';
-
 import useAuthContext from '../contexts/auth-context/useAuthContext';
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
@@ -25,6 +23,11 @@ import { colors, fonts } from '../styles/theme';
 const MIN_NAME_LENGTH = 3;
 const MAX_NAME_LENGTH = 24;
 const LEAVE_ROOM_MESSAGE = 'Leave your room first';
+const NEW_ROOM_LEVEL = {
+    mode: 'Co-op',
+    level: 1,
+    map: 'Meadow Farm',
+};
 
 export default function CreateRoomScreen({ navigation }) {
     const { user } = useAuthContext();
@@ -99,8 +102,8 @@ export default function CreateRoomScreen({ navigation }) {
                                 <BarnIcon />
                             </View>
                             <View>
-                                <Text style={styles.levelLabel}>{newRoom.mode} · Level {newRoom.level}</Text>
-                                <Text style={styles.levelName}>{newRoom.map}</Text>
+                                <Text style={styles.levelLabel}>{NEW_ROOM_LEVEL.mode} · Level {NEW_ROOM_LEVEL.level}</Text>
+                                <Text style={styles.levelName}>{NEW_ROOM_LEVEL.map}</Text>
                             </View>
                         </View>
                         <GameInput
