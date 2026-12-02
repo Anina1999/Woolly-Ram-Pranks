@@ -41,7 +41,7 @@ const SKELETON_OPACITIES = [1, 0.85, 0.7, 0.55, 0.4];
 export default function RoomsScreen({ navigation }) {
     const { profile } = useProfileContext();
     const { rooms, players, isLoading, error, reloadData } = useRoomsContext();
-    const { friendIds } = useFriendsContext();
+    const { friendIds, isLoading: isFriendsLoading, reloadFriends } = useFriendsContext();
     const [selectedFilter, setSelectedFilter] = useState('all');
     const [blockedRoom, setBlockedRoom] = useState(null);
     const [isJoining, setIsJoining] = useState(false);
@@ -51,7 +51,12 @@ export default function RoomsScreen({ navigation }) {
     const [isSearchVisible, setIsSearchVisible] = useState(false);
     const [codeError, setCodeError] = useState('');
 
-    const { isRetrying, handlePressTryAgain } = useTryAgain(reloadData);
+    const handleRefresh = async () => {
+        await Promise.all([reloadData(), reloadFriends()]);
+    };
+
+    const { isRetrying, handlePressTryAgain } = useTryAgain(handleRefresh);
+    const isRefreshing = isLoading || isFriendsLoading;
     const isErrorShown = error !== null || isRetrying;
     const isFirstLoad = isLoading && rooms.length === 0 && !isRetrying;
 
@@ -243,7 +248,7 @@ export default function RoomsScreen({ navigation }) {
             <View style={styles.header}>
                 <Text style={styles.title}>Rooms</Text>
                 <View style={styles.headerButtons}>
-                    <RefreshButton isDisabled={isLoading} accessibilityLabel='Refresh rooms' onPress={reloadData} />
+                    <RefreshButton isDisabled={isRefreshing} accessibilityLabel='Refresh rooms' onPress={handleRefresh} />
                     <IconButton
                         variant='primary'
                         isDisabled={isInRoom}
@@ -318,8 +323,8 @@ export default function RoomsScreen({ navigation }) {
                         keyExtractor={(room) => room.id}
                         contentContainerStyle={styles.list}
                         renderItem={renderRoom}
-                        refreshing={isLoading}
-                        onRefresh={reloadData}
+                        refreshing={isRefreshing}
+                        onRefresh={handleRefresh}
                         ListHeaderComponent={
                             shownRooms.length > 0 && <Text style={styles.count}>{countText}</Text>
                         }

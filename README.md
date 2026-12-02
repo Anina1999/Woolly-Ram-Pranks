@@ -207,6 +207,7 @@
 - [x] Show friends' private rooms only in the Private tab, not in Friends
 - [x] Show all private rooms in the Private tab, mine included
 - [x] Load my friends from Supabase for the Friends tab
+- [x] Reload my friends too when I refresh Rooms or Profile
 
 </details>
 

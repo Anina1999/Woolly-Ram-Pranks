@@ -40,7 +40,7 @@ const PHOTO_OPTIONS = {
 export default function ProfileScreen({ navigation }) {
     const { user } = useAuthContext();
     const { profile, changeAvatar } = useProfileContext();
-    const { requests } = useFriendsContext();
+    const { requests, isLoading: isFriendsLoading, reloadFriends } = useFriendsContext();
     const { isLoggingOut, logOutError, handlePressLogOut } = useLogOut();
     const { stats, isLoading: isStatsLoading, error: statsError, reloadStats } = useMyStats(user.id);
     const [isPhotoSheetVisible, setIsPhotoSheetVisible] = useState(false);
@@ -59,6 +59,11 @@ export default function ProfileScreen({ navigation }) {
     if (requests.length > 1) {
         friendsLabel = `Friends, ${requests.length} new requests`;
     }
+
+    const handleRefresh = () => {
+        reloadStats();
+        reloadFriends();
+    };
 
     const handlePressFriends = () => {
         navigation.navigate('Friends');
@@ -183,7 +188,9 @@ export default function ProfileScreen({ navigation }) {
             <SceneBackground />
             <ScrollView
                 contentContainerStyle={styles.content}
-                refreshControl={<RefreshControl refreshing={isStatsLoading} onRefresh={reloadStats} />}
+                refreshControl={
+                    <RefreshControl refreshing={isStatsLoading || isFriendsLoading} onRefresh={handleRefresh} />
+                }
             >
                 <ScreenPanel style={styles.panel} />
                 <View style={styles.header}>

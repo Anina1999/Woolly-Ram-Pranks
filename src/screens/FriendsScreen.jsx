@@ -44,7 +44,7 @@ export default function FriendsScreen({ navigation }) {
         acceptRequest,
         removeFriendship,
     } = useFriendsContext();
-    const { rooms, players, reloadData } = useRoomsContext();
+    const { rooms, players, isLoading: isRoomsLoading, reloadData } = useRoomsContext();
     const {
         searchText,
         setSearchText,
@@ -205,7 +205,7 @@ export default function FriendsScreen({ navigation }) {
                 {isListShown && (
                     <ScrollView
                         contentContainerStyle={styles.content}
-                        refreshControl={<RefreshControl refreshing={isLoading} onRefresh={handleRefresh} />}
+                        refreshControl={<RefreshControl refreshing={isLoading || isRoomsLoading} onRefresh={handleRefresh} />}
                     >
                         {requestError !== '' && <FormError message={requestError} />}
                         {requests.length > 0 && (
