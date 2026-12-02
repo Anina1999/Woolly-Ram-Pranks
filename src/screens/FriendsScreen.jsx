@@ -7,6 +7,7 @@ import AddFriendSheet from '../components/friends/AddFriendSheet';
 import BackHeader from '../components/common/BackHeader';
 import CardSection from '../components/common/CardSection';
 import EmptyState from '../components/common/EmptyState';
+import FormError from '../components/common/FormError';
 import FriendRow from '../components/friends/FriendRow';
 import IconButton from '../components/common/IconButton';
 import LoadError from '../components/common/LoadError';
@@ -39,6 +40,8 @@ export default function FriendsScreen({ navigation }) {
         error,
         reloadFriends,
         addFriend,
+        acceptRequest,
+        removeFriendship,
     } = useFriendsContext();
     const { rooms, players, reloadData } = useRoomsContext();
     const {
@@ -54,11 +57,17 @@ export default function FriendsScreen({ navigation }) {
     const [isAddVisible, setIsAddVisible] = useState(false);
     const [addingId, setAddingId] = useState(null);
     const [addError, setAddError] = useState('');
+    const [requestAction, setRequestAction] = useState(null);
+    const [requestError, setRequestError] = useState('');
 
     const { isRetrying, handlePressTryAgain } = useTryAgain(reloadFriends);
     const isErrorShown = error !== null || isRetrying;
     const isFirstLoad = isLoading && friends.length === 0 && requests.length === 0 && !isRetrying;
     const isListShown = !isFirstLoad && !isErrorShown;
+
+    const isAnswering = (friendshipId, type) => (
+        requestAction !== null && requestAction.friendshipId === friendshipId && requestAction.type === type
+    );
 
     const shownResults = results.map((player) => ({
         ...player,
@@ -70,6 +79,7 @@ export default function FriendsScreen({ navigation }) {
     };
 
     const handleRefresh = () => {
+        setRequestError('');
         reloadFriends();
         reloadData();
     };
@@ -107,6 +117,35 @@ export default function FriendsScreen({ navigation }) {
         }
     };
 
+    const answerRequest = async (friendshipId, type) => {
+        if (requestAction !== null) {
+            return;
+        }
+
+        setRequestAction({ friendshipId, type });
+        setRequestError('');
+
+        try {
+            if (type === 'accept') {
+                await acceptRequest(friendshipId);
+            } else {
+                await removeFriendship(friendshipId);
+            }
+        } catch {
+            setRequestError("Couldn't answer the request. Check your connection and try again.");
+        } finally {
+            setRequestAction(null);
+        }
+    };
+
+    const handleAcceptRequest = (friendshipId) => {
+        answerRequest(friendshipId, 'accept');
+    };
+
+    const handleDeclineRequest = (friendshipId) => {
+        answerRequest(friendshipId, 'decline');
+    };
+
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
             <SceneBackground />
@@ -133,12 +172,20 @@ export default function FriendsScreen({ navigation }) {
                         contentContainerStyle={styles.content}
                         refreshControl={<RefreshControl refreshing={isLoading} onRefresh={handleRefresh} />}
                     >
+                        {requestError !== '' && <FormError message={requestError} />}
                         {requests.length > 0 && (
                             <CardSection title={`REQUESTS · ${requests.length}`} variant='requests'>
                                 {requests.map((request, index) => (
                                     <Fragment key={request.id}>
                                         {index > 0 && <View style={[styles.divider, styles.requestDivider]} />}
-                                        <RequestRow friend={request.friend} />
+                                        <RequestRow
+                                            friend={request.friend}
+                                            isAccepting={isAnswering(request.id, 'accept')}
+                                            isDeclining={isAnswering(request.id, 'decline')}
+                                            isDisabled={requestAction !== null}
+                                            onAccept={() => handleAcceptRequest(request.id)}
+                                            onDecline={() => handleDeclineRequest(request.id)}
+                                        />
                                     </Fragment>
                                 ))}
                             </CardSection>

@@ -17,6 +17,28 @@ export async function getFriendships() {
     return data;
 }
 
+export async function acceptFriendRequest(friendshipId) {
+    const { error } = await supabase
+        .from('friendships')
+        .update({ status: 'ACCEPTED' })
+        .eq('id', friendshipId);
+
+    if (error) {
+        throw error;
+    }
+}
+
+export async function deleteFriendship(friendshipId) {
+    const { error } = await supabase
+        .from('friendships')
+        .delete()
+        .eq('id', friendshipId);
+
+    if (error) {
+        throw error;
+    }
+}
+
 export async function sendFriendRequest(profileId) {
     const { data, error } = await supabase.rpc('send_friend_request', { p_addressee_id: profileId });
 

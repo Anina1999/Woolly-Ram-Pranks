@@ -430,6 +430,13 @@
 
 </details>
 
+<details>
+<summary>Steps to answer friend requests</summary>
+
+- [x] Accept or decline a friend request
+
+</details>
+
 ### Leaderboard
 
 <details>
