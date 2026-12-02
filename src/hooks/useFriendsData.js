@@ -9,10 +9,10 @@ export default function useFriendsData(userId) {
 
     const reloadFriends = async () => {
         setIsLoading(true);
-        setError(null);
 
         try {
             const loadedFriendships = await getFriendships();
+            setError(null);
 
             setFriendships(loadedFriendships.map((friendship) => {
                 const isIncoming = friendship.addressee.id === userId;

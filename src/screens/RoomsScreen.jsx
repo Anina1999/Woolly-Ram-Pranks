@@ -41,7 +41,12 @@ const SKELETON_OPACITIES = [1, 0.85, 0.7, 0.55, 0.4];
 export default function RoomsScreen({ navigation }) {
     const { profile } = useProfileContext();
     const { rooms, players, isLoading, error, reloadData } = useRoomsContext();
-    const { friendIds, isLoading: isFriendsLoading, reloadFriends } = useFriendsContext();
+    const {
+        friendIds,
+        isLoading: isFriendsLoading,
+        error: friendsError,
+        reloadFriends,
+    } = useFriendsContext();
     const [selectedFilter, setSelectedFilter] = useState('all');
     const [blockedRoom, setBlockedRoom] = useState(null);
     const [isJoining, setIsJoining] = useState(false);
@@ -67,6 +72,7 @@ export default function RoomsScreen({ navigation }) {
 
     const isFriendsFilter = selectedFilter === 'friends';
     const isPrivateFilter = selectedFilter === 'private';
+    const isFriendsError = isFriendsFilter && friendsError !== null;
     const isEveryRoomPlaying = selectedFilter === 'waiting' && publicRooms.length > 0;
 
     let shownRooms = publicRooms;
@@ -108,6 +114,10 @@ export default function RoomsScreen({ navigation }) {
     if (isFriendsFilter) {
         emptyTitle = "No friends' rooms";
         emptyText = 'None of your friends are hosting right now.';
+    }
+    if (isFriendsError) {
+        emptyTitle = "Couldn't load your friends";
+        emptyText = 'Pull down to try again.';
     }
     if (isPrivateFilter) {
         emptyTitle = 'No private rooms';
@@ -330,7 +340,7 @@ export default function RoomsScreen({ navigation }) {
                         }
                         ListEmptyComponent={
                             <EmptyState title={emptyTitle} text={shownEmptyText}>
-                                {!isInRoom && !isPrivateFilter && (
+                                {!isInRoom && !isPrivateFilter && !isFriendsError && (
                                     <GameButton title='Create a room' onPress={handlePressCreateRoom}>
                                         <PlusIcon strokeWidth={3.6} />
                                     </GameButton>
