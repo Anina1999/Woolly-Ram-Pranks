@@ -9,6 +9,7 @@ import FormError from '../components/common/FormError';
 import GameButton from '../components/common/GameButton';
 import GameInput from '../components/common/GameInput';
 import MaxPlayersSetting from '../components/room-settings/MaxPlayersSetting';
+import OfflineBanner from '../components/common/OfflineBanner';
 import Panel from '../components/common/Panel';
 import SceneBackground from '../components/common/SceneBackground';
 import ToggleSwitch from '../components/common/ToggleSwitch';
@@ -94,6 +95,7 @@ export default function CreateRoomScreen({ navigation }) {
             <BackHeader onBack={handlePressBack}>
                 <Text style={styles.title}>Create room</Text>
             </BackHeader>
+            <OfflineBanner />
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.keyboardView}>
                 <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps='handled'>
                     <Panel style={styles.panel}>

@@ -6,6 +6,7 @@ import Badge from '../components/common/Badge';
 import GameButton from '../components/common/GameButton';
 import IconButton from '../components/common/IconButton';
 import LockedModeCard from '../components/lobby/LockedModeCard';
+import OfflineBanner from '../components/common/OfflineBanner';
 import PlayIcon from '../components/icons/PlayIcon';
 import Ram from '../components/characters/Ram';
 import RamAvatar from '../components/characters/RamAvatar';
@@ -53,6 +54,7 @@ export default function LobbyScreen({ navigation }) {
                 </Pressable>
                 <IconButton icon='settings' onPress={handlePressSettings} />
             </View>
+            <OfflineBanner />
             <Text style={styles.title}>Choose a mode</Text>
             <Animated.View style={[styles.modeCard, { transform: [{ scale }] }]}>
                 <Animated.View style={[styles.modeCardInner, { borderColor }]}>

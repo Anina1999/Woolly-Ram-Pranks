@@ -11,6 +11,7 @@ import IconButton from '../components/common/IconButton';
 import LoadError from '../components/common/LoadError';
 import LoadingMessage from '../components/common/LoadingMessage';
 import ModalPanel from '../components/common/ModalPanel';
+import OfflineBanner from '../components/common/OfflineBanner';
 import PlusIcon from '../components/icons/PlusIcon';
 import Ram from '../components/characters/Ram';
 import RamAvatar from '../components/characters/RamAvatar';
@@ -269,6 +270,7 @@ export default function RoomsScreen({ navigation }) {
                     </IconButton>
                 </View>
             </View>
+            <OfflineBanner />
             {myRoom && (
                 <View style={styles.myRoomBar}>
                     <RamAvatar wool={me.wool} bandana={me.bandana} size={44} style={styles.myRoomAvatar} />

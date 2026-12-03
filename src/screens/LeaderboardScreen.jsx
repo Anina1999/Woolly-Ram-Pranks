@@ -7,6 +7,7 @@ import LeaderboardBackground from '../components/leaderboard/LeaderboardBackgrou
 import LeaderboardRow from '../components/leaderboard/LeaderboardRow';
 import LoadError from '../components/common/LoadError';
 import LoadingMessage from '../components/common/LoadingMessage';
+import OfflineBanner from '../components/common/OfflineBanner';
 import PodiumPlace from '../components/leaderboard/PodiumPlace';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SegmentTab from '../components/common/SegmentTab';
@@ -50,6 +51,7 @@ export default function LeaderboardScreen() {
                 <Text style={styles.title}>Leaderboard</Text>
                 <Text style={styles.levelChip}>Meadow Farm</Text>
             </View>
+            <OfflineBanner />
             <View style={styles.tabs}>
                 <SegmentTab
                     label='Best time'

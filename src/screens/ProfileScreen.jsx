@@ -12,6 +12,7 @@ import GameButton from '../components/common/GameButton';
 import GamepadIcon from '../components/icons/GamepadIcon';
 import IconButton from '../components/common/IconButton';
 import LogOutIcon from '../components/icons/LogOutIcon';
+import OfflineBanner from '../components/common/OfflineBanner';
 import RamAvatar from '../components/characters/RamAvatar';
 import SceneBackground from '../components/common/SceneBackground';
 import ScreenPanel from '../components/common/ScreenPanel';
@@ -211,6 +212,7 @@ export default function ProfileScreen({ navigation }) {
                         )}
                     </View>
                 </View>
+                <OfflineBanner />
                 <View style={styles.hero}>
                     <View style={styles.avatarWrap}>
                         <View style={styles.avatarFrame}>
