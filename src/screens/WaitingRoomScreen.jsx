@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as Clipboard from 'expo-clipboard';
 
 import BackHeader from '../components/common/BackHeader';
 import DifficultySetting from '../components/room-settings/DifficultySetting';
@@ -26,6 +25,8 @@ import SlotRow from '../components/waiting-room/SlotRow';
 
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
+import useCopyToClipboard from '../hooks/useCopyToClipboard';
+
 import { leaveRoom, updateRoomPlayerReady, updateRoomSettings } from '../services';
 
 import getDifficulty from '../utils/getDifficulty';
@@ -43,13 +44,13 @@ export default function WaitingRoomScreen({ route, navigation }) {
     const [isLeaveModalVisible, setIsLeaveModalVisible] = useState(false);
     const [isLeaving, setIsLeaving] = useState(false);
     const [leaveError, setLeaveError] = useState('');
-    const [isCopied, setIsCopied] = useState(false);
     const [isSettingsVisible, setIsSettingsVisible] = useState(false);
     const [settingsDraft, setSettingsDraft] = useState(null);
     const [isSaving, setIsSaving] = useState(false);
     const [settingsError, setSettingsError] = useState('');
     const [isSavingReady, setIsSavingReady] = useState(false);
     const [readyError, setReadyError] = useState('');
+    const { isCopied, copy } = useCopyToClipboard();
 
     const room = rooms.find((item) => item.id === roomId);
     const roomPlayers = getRoomPlayers(players, roomId);
@@ -151,9 +152,7 @@ export default function WaitingRoomScreen({ route, navigation }) {
     };
 
     const handlePressCopy = async () => {
-        await Clipboard.setStringAsync(room.code);
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 2000);
+        await copy(room.code);
     };
 
     const handlePressReady = async () => {
