@@ -13,7 +13,7 @@ import FriendRow from '../components/friends/FriendRow';
 import IconButton from '../components/common/IconButton';
 import LoadError from '../components/common/LoadError';
 import LoadingMessage from '../components/common/LoadingMessage';
-import OfflineBanner from '../components/common/OfflineBanner';
+import OfflineIndicator from '../components/common/OfflineIndicator';
 import RequestRow from '../components/friends/RequestRow';
 import SceneBackground from '../components/common/SceneBackground';
 import ScreenPanel from '../components/common/ScreenPanel';
@@ -197,11 +197,11 @@ export default function FriendsScreen({ navigation }) {
             <SceneBackground />
             <BackHeader onBack={handlePressBack}>
                 <Text style={styles.title}>Friends</Text>
+                <OfflineIndicator />
                 <IconButton variant='primary' accessibilityLabel='Add friend' onPress={handlePressAdd}>
                     <AddFriendIcon />
                 </IconButton>
             </BackHeader>
-            <OfflineBanner />
             <ScreenPanel style={styles.panel}>
                 {isFirstLoad && <LoadingMessage text='Rounding up your friends…' style={styles.loading} />}
                 {isErrorShown && (

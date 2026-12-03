@@ -6,7 +6,7 @@ import Badge from '../components/common/Badge';
 import GameButton from '../components/common/GameButton';
 import IconButton from '../components/common/IconButton';
 import LockedModeCard from '../components/lobby/LockedModeCard';
-import OfflineBanner from '../components/common/OfflineBanner';
+import OfflineIndicator from '../components/common/OfflineIndicator';
 import PlayIcon from '../components/icons/PlayIcon';
 import Ram from '../components/characters/Ram';
 import RamAvatar from '../components/characters/RamAvatar';
@@ -52,9 +52,11 @@ export default function LobbyScreen({ navigation }) {
                     <RamAvatar wool={profile.wool} bandana={profile.bandana} size={38} />
                     <Text style={styles.playerName}>{profile.name}</Text>
                 </Pressable>
-                <IconButton icon='settings' onPress={handlePressSettings} />
+                <View style={styles.headerButtons}>
+                    <OfflineIndicator />
+                    <IconButton icon='settings' onPress={handlePressSettings} />
+                </View>
             </View>
-            <OfflineBanner />
             <Text style={styles.title}>Choose a mode</Text>
             <Animated.View style={[styles.modeCard, { transform: [{ scale }] }]}>
                 <Animated.View style={[styles.modeCardInner, { borderColor }]}>
@@ -123,6 +125,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        zIndex: 1,
         marginTop: 2,
     },
     profileChip: {
@@ -141,6 +144,11 @@ const styles = StyleSheet.create({
         fontFamily: fonts.extraBold,
         fontSize: 15,
         color: colors.text,
+    },
+    headerButtons: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
     },
     title: {
         marginTop: 16,

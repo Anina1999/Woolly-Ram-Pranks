@@ -536,3 +536,13 @@
 - [x] Add style to the loading screen
 
 </details>
+
+### Offline
+
+<details>
+<summary>Steps to show the offline state</summary>
+
+- [x] Install NetInfo "npx expo install @react-native-community/netinfo"
+- [x] Show an offline icon in the header and explain it on long press
+
+</details>

@@ -12,7 +12,7 @@ import LeaveRoomPicture from '../components/waiting-room/LeaveRoomPicture';
 import LockIcon from '../components/icons/LockIcon';
 import MaxPlayersSetting from '../components/room-settings/MaxPlayersSetting';
 import ModalPanel from '../components/common/ModalPanel';
-import OfflineBanner from '../components/common/OfflineBanner';
+import OfflineIndicator from '../components/common/OfflineIndicator';
 import Panel from '../components/common/Panel';
 import PlayerRow from '../components/waiting-room/PlayerRow';
 import PlusIcon from '../components/icons/PlusIcon';
@@ -184,9 +184,9 @@ export default function WaitingRoomScreen({ route, navigation }) {
                     <View style={styles.headerText}>
                         {!error && <Text>Room not found</Text>}
                     </View>
+                    <OfflineIndicator />
                     <RefreshButton isDisabled={isLoading} accessibilityLabel='Refresh room' onPress={reloadData} />
                 </BackHeader>
-                <OfflineBanner />
                 {error && <RefreshError />}
             </SafeAreaView>
         );
@@ -234,9 +234,9 @@ export default function WaitingRoomScreen({ route, navigation }) {
                         <Text style={styles.subtitle}>{difficultyInfo.name}</Text>
                     </View>
                 </View>
+                <OfflineIndicator />
                 <RefreshButton isDisabled={isLoading} accessibilityLabel='Refresh room' onPress={handleRefresh} />
             </BackHeader>
-            <OfflineBanner />
             <ScrollView
                 contentContainerStyle={styles.content}
                 refreshControl={<RefreshControl refreshing={isLoading} onRefresh={handleRefresh} />}

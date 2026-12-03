@@ -7,7 +7,7 @@ import LeaderboardBackground from '../components/leaderboard/LeaderboardBackgrou
 import LeaderboardRow from '../components/leaderboard/LeaderboardRow';
 import LoadError from '../components/common/LoadError';
 import LoadingMessage from '../components/common/LoadingMessage';
-import OfflineBanner from '../components/common/OfflineBanner';
+import OfflineIndicator from '../components/common/OfflineIndicator';
 import PodiumPlace from '../components/leaderboard/PodiumPlace';
 import ScreenPanel from '../components/common/ScreenPanel';
 import SegmentTab from '../components/common/SegmentTab';
@@ -49,9 +49,11 @@ export default function LeaderboardScreen() {
             <LeaderboardBackground />
             <View style={styles.header}>
                 <Text style={styles.title}>Leaderboard</Text>
-                <Text style={styles.levelChip}>Meadow Farm</Text>
+                <View style={styles.headerRight}>
+                    <OfflineIndicator />
+                    <Text style={styles.levelChip}>Meadow Farm</Text>
+                </View>
             </View>
-            <OfflineBanner />
             <View style={styles.tabs}>
                 <SegmentTab
                     label='Best time'
@@ -133,6 +135,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        zIndex: 1,
         marginTop: 8,
         marginHorizontal: 16,
     },
@@ -144,6 +147,11 @@ const styles = StyleSheet.create({
         textShadowColor: colors.text,
         textShadowOffset: { width: 0, height: 2 },
         textShadowRadius: 1,
+    },
+    headerRight: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
     },
     levelChip: {
         overflow: 'hidden',

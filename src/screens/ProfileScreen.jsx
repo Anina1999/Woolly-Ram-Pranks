@@ -12,7 +12,7 @@ import GameButton from '../components/common/GameButton';
 import GamepadIcon from '../components/icons/GamepadIcon';
 import IconButton from '../components/common/IconButton';
 import LogOutIcon from '../components/icons/LogOutIcon';
-import OfflineBanner from '../components/common/OfflineBanner';
+import OfflineIndicator from '../components/common/OfflineIndicator';
 import RamAvatar from '../components/characters/RamAvatar';
 import SceneBackground from '../components/common/SceneBackground';
 import ScreenPanel from '../components/common/ScreenPanel';
@@ -196,23 +196,25 @@ export default function ProfileScreen({ navigation }) {
                 <ScreenPanel style={styles.panel} />
                 <View style={styles.header}>
                     <Text style={styles.title}>Profile</Text>
-                    <View>
-                        <IconButton accessibilityLabel={friendsLabel} onPress={handlePressFriends}>
-                            <FriendsIcon />
-                        </IconButton>
-                        {requests.length > 0 && (
-                            <View
-                                style={styles.requestBadge}
-                                pointerEvents='none'
-                                accessibilityElementsHidden={true}
-                                importantForAccessibility='no-hide-descendants'
-                            >
-                                <Text style={styles.requestBadgeText}>{requests.length}</Text>
-                            </View>
-                        )}
+                    <View style={styles.headerButtons}>
+                        <OfflineIndicator />
+                        <View>
+                            <IconButton accessibilityLabel={friendsLabel} onPress={handlePressFriends}>
+                                <FriendsIcon />
+                            </IconButton>
+                            {requests.length > 0 && (
+                                <View
+                                    style={styles.requestBadge}
+                                    pointerEvents='none'
+                                    accessibilityElementsHidden={true}
+                                    importantForAccessibility='no-hide-descendants'
+                                >
+                                    <Text style={styles.requestBadgeText}>{requests.length}</Text>
+                                </View>
+                            )}
+                        </View>
                     </View>
                 </View>
-                <OfflineBanner />
                 <View style={styles.hero}>
                     <View style={styles.avatarWrap}>
                         <View style={styles.avatarFrame}>
@@ -323,8 +325,14 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        zIndex: 1,
         marginTop: 8,
         marginRight: 16,
+    },
+    headerButtons: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
     },
     requestBadge: {
         position: 'absolute',

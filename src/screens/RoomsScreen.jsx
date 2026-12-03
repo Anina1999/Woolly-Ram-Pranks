@@ -11,7 +11,7 @@ import IconButton from '../components/common/IconButton';
 import LoadError from '../components/common/LoadError';
 import LoadingMessage from '../components/common/LoadingMessage';
 import ModalPanel from '../components/common/ModalPanel';
-import OfflineBanner from '../components/common/OfflineBanner';
+import OfflineIndicator from '../components/common/OfflineIndicator';
 import PlusIcon from '../components/icons/PlusIcon';
 import Ram from '../components/characters/Ram';
 import RamAvatar from '../components/characters/RamAvatar';
@@ -259,6 +259,7 @@ export default function RoomsScreen({ navigation }) {
             <View style={styles.header}>
                 <Text style={styles.title}>Rooms</Text>
                 <View style={styles.headerButtons}>
+                    <OfflineIndicator />
                     <RefreshButton isDisabled={isRefreshing} accessibilityLabel='Refresh rooms' onPress={handleRefresh} />
                     <IconButton
                         variant='primary'
@@ -270,7 +271,6 @@ export default function RoomsScreen({ navigation }) {
                     </IconButton>
                 </View>
             </View>
-            <OfflineBanner />
             {myRoom && (
                 <View style={styles.myRoomBar}>
                     <RamAvatar wool={me.wool} bandana={me.bandana} size={44} style={styles.myRoomAvatar} />
@@ -428,6 +428,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        zIndex: 1,
+        // Android draws views by elevation first; above myRoomBar (6) so the offline tooltip stays on top.
+        elevation: 7,
         marginTop: 8,
         paddingHorizontal: 16,
     },
