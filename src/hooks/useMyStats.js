@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { getMyStats } from '../services';
 
+import useReconnect from './useReconnect';
+
 export default function useMyStats(userId) {
     const [stats, setStats] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -20,6 +22,8 @@ export default function useMyStats(userId) {
             setIsLoading(false);
         }
     };
+
+    useReconnect(reloadStats);
 
     useEffect(() => {
         reloadStats();

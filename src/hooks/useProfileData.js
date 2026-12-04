@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { getProfile } from '../services';
 
+import useReconnect from './useReconnect';
+
 export default function useProfileData(userId) {
     const [profile, setProfile] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -20,6 +22,14 @@ export default function useProfileData(userId) {
             setIsLoading(false);
         }
     };
+
+    const handleReconnect = () => {
+        if (userId) {
+            reloadProfile();
+        }
+    };
+
+    useReconnect(handleReconnect);
 
     useEffect(() => {
         if (userId) {

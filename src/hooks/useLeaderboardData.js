@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { getPlayerStats } from '../services';
 
+import useReconnect from './useReconnect';
+
 export default function useLeaderboardData() {
     const [players, setPlayers] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -20,6 +22,8 @@ export default function useLeaderboardData() {
             setIsLoading(false);
         }
     };
+
+    useReconnect(reloadData);
 
     useEffect(() => {
         reloadData();

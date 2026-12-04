@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { getFriendships } from '../services';
 
+import useReconnect from './useReconnect';
+
 export default function useFriendsData(userId) {
     const [friendships, setFriendships] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -30,6 +32,14 @@ export default function useFriendsData(userId) {
             setIsLoading(false);
         }
     };
+
+    const handleReconnect = () => {
+        if (userId) {
+            reloadFriends();
+        }
+    };
+
+    useReconnect(handleReconnect);
 
     useEffect(() => {
         if (userId) {

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { getPlayers, getRooms } from '../services';
 
+import useReconnect from './useReconnect';
+
 export default function useRoomsData(userId) {
     const [rooms, setRooms] = useState([]);
     const [players, setPlayers] = useState([]);
@@ -32,6 +34,14 @@ export default function useRoomsData(userId) {
             setIsLoading(false);
         }
     };
+
+    const handleReconnect = () => {
+        if (userId) {
+            reloadData();
+        }
+    };
+
+    useReconnect(handleReconnect);
 
     useEffect(() => {
         if (userId) {

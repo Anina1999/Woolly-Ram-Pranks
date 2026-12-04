@@ -546,5 +546,6 @@
 - [x] Show an offline icon in the header and explain it on long press
 - [x] Disable joining and creating rooms when offline
 - [x] Disable Ready, Leave and the room settings when offline
+- [x] Disable friend requests, photo changes and Log out when offline
 
 </details>
