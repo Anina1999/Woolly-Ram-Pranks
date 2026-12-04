@@ -52,6 +52,7 @@ export default function WaitingRoomScreen({ route, navigation }) {
     const [settingsError, setSettingsError] = useState('');
     const [isSavingReady, setIsSavingReady] = useState(false);
     const [readyError, setReadyError] = useState('');
+    const [isStartModalVisible, setIsStartModalVisible] = useState(false);
     const { isCopied, copy } = useCopyToClipboard();
     const isOffline = useIsOffline();
 
@@ -176,6 +177,14 @@ export default function WaitingRoomScreen({ route, navigation }) {
             await reloadData();
             setIsSavingReady(false);
         }
+    };
+
+    const handlePressStart = () => {
+        setIsStartModalVisible(true);
+    };
+
+    const handleCloseStartModal = () => {
+        setIsStartModalVisible(false);
     };
 
     if (!room) {
@@ -315,7 +324,12 @@ export default function WaitingRoomScreen({ route, navigation }) {
                             onPress={handlePressLeave}
                         />
                         {isHost ? (
-                            <GameButton title='Start game' isDisabled={!canStart} style={styles.mainButton} />
+                            <GameButton
+                                title='Start game'
+                                isDisabled={!canStart}
+                                style={styles.mainButton}
+                                onPress={handlePressStart}
+                            />
                         ) : (
                             <ReadyButton
                                 isReady={me?.ready}
@@ -379,6 +393,12 @@ export default function WaitingRoomScreen({ route, navigation }) {
                     <GameButton title='Stay' variant='secondary' isDisabled={isLeaving} onPress={handleCloseLeaveModal} />
                 </View>
                 {leaveError !== '' && <FormError message={leaveError} />}
+            </ModalPanel>
+            <ModalPanel visible={isStartModalVisible} onClose={handleCloseStartModal}>
+                <Text style={styles.dialogTitle}>Game coming soon</Text>
+                <View style={styles.dialogButtons}>
+                    <GameButton title='OK' onPress={handleCloseStartModal} />
+                </View>
             </ModalPanel>
         </SafeAreaView>
     );
