@@ -1,4 +1,191 @@
+# Woolly Ram Pranks
+
+Woolly Ram Pranks is a co-op mobile game for up to 5 players. Each player is a ram who sneaks around a farm, completes missions and pulls pranks without getting caught by the dog and the shepherd.
+
+This is my exam project for the SoftUni React Native course. The game itself comes after the exam. For now the app has everything around it: accounts, a profile with a photo, rooms where players get ready for a game, friends and a leaderboard.
+
+## Download the APK
+
+[Download woolly-ram-pranks.apk](https://github.com/Anina1999/Woolly-Ram-Pranks/releases/download/v1.0.0/woolly-ram-pranks.apk) (Android, version 1.0.0)
+
+## Run the project
+
+You need Node.js and the Expo Go app on an Android phone, or an Android emulator.
+
+1. Clone the repo and open the folder
+
+    ```
+    git clone https://github.com/Anina1999/Woolly-Ram-Pranks.git
+    cd Woolly-Ram-Pranks
+    ```
+
+2. Install the packages
+
+    ```
+    npm install
+    ```
+
+3. Create a `.env` file in the root folder with the Supabase URL and key
+
+    ```
+    EXPO_PUBLIC_SUPABASE_URL=https://ryxnaxlfmyfwdmkeksee.supabase.co
+    EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_xTtc16dbv4tM73AlcS4Pyg_r5g-w2Yk
+    ```
+
+4. Start the app
+
+    ```
+    npx expo start
+    ```
+
+    Scan the QR code with Expo Go, or press `a` to open the Android emulator.
+
+Run the tests with `npm test`.
+
+The database is in `supabase/schema.sql` and the sample data is in `supabase/seed.sql`.
+
+## Functional Guide
+
+### 1. Project Overview
+
+Application Name: Woolly Ram Pranks
+
+Category: Game (co-op multiplayer)
+
+Main Purpose: The app is where players meet before a game. They make an account, set up a profile with a photo, then create or join a room and get ready together.
+
+### 2. User Access & Permissions
+
+Guest (not logged in): only the Welcome, Login and Register screens.
+
+Logged-in user:
+- Tabs: Lobby, Rooms, Profile, Leaderboard
+- Details screen: Waiting room (one room by its id)
+- Other screens: Create room, Friends, Settings
+- Create: a room, joining a room, a friend request
+- Edit: the profile photo, the room settings (host only), Ready, accepting a friend request
+- Delete: leaving a room, declining or removing a friend
+
+### 3. Authentication & Session Handling
+
+Supabase Auth with email and password. `login`, `register` and `logout` are in `AuthProvider`, and the screens use them through `useAuthContext`.
+
+Authentication Flow:
+1. On start, `useAuthSession` reads the saved session while a Loading screen shows.
+2. With a session the app loads my profile and opens the tabs. Without one it opens Welcome.
+3. After login or register, `onAuthStateChange` gets the new session and the app opens the tabs. Register first checks that the player name is free, and the `handle_new_user` trigger creates the profile.
+4. Log out in Profile deletes the session and goes back to Welcome.
+
+Session Persistence:
+The session is kept in `largeSecureStore`: encrypted with AES in AsyncStorage, with the key in SecureStore, because the session is too big for SecureStore alone. After a restart Supabase reads it from there, so I stay logged in.
+
+### 4. Navigation Structure
+
+Root Navigation Logic:
+`RootNavigator` (native stack) shows the screens by the auth state:
+- no user: `AuthNavigator` (Welcome, Login, Register)
+- logged in: `AppNavigator` plus Create room, Waiting room, Friends and Settings
+- logged in, but the profile can't load: `ProfileError`
+
+The inner screens are not in the navigator until there is a session, so a guest can't reach them.
+
+Main Navigation: `AppNavigator` is a bottom tab navigator with Lobby, Rooms, Profile and Leaderboard.
+
+Nested Navigation: the tabs and the auth stack are nested in the root stack. Create room, Waiting room, Friends and Settings open over the tabs. Room details, Find a room and Change photo are windows (`Modal`), not screens.
+
+### 5. List → Details Flow
+
+List / Overview Screen:
+The Rooms tab shows the rooms from the database in a `FlatList`, with filter chips at the top and pull-to-refresh.
+
+Details Screen:
+Tapping a room joins it and opens the Waiting room with `navigation.navigate('WaitingRoom', { roomId })`. The Waiting room reads `roomId` from `route.params` and shows that room and its players. If a room can't be joined, the tap opens its Room details window instead.
+
+### 6. Data Source & Backend
+
+Backend Type: Real backend, Supabase.
+- Database (Postgres): `profiles`, `rooms`, `room_players`, `room_codes`, `friendships` and `game_results`, plus the `player_stats` view for the leaderboard. Every table has Row Level Security policies.
+- Auth: email and password.
+- Storage: the `avatars` bucket for profile photos.
+
+All requests are in `src/services`. The schema is in `supabase/schema.sql`.
+
+### 7. Data Operations (CRUD)
+
+Read (GET): rooms and their players (Rooms, Waiting room), my profile and stats (Profile), friends and requests (Friends), the leaderboard (Leaderboard).
+
+Create (POST): Create room adds the room and me as its host. Join adds me to a room. Add friend sends a friend request. A new profile photo is uploaded to Storage.
+
+Update / Delete:
+- Update: the host changes the room settings, a player presses Ready, a friend request is accepted, the profile gets the new photo URL.
+- Delete: Leave removes me from the room. Decline and Remove delete a friendship.
+- After every change the app loads the data from the server again, so the screen shows what is in the database.
+
+### 8. Forms & Validation
+
+Forms Used:
+- Login: email, password
+- Register: player name, email, password, confirm password
+- Create room: room name, Private room switch, Max players and Difficulty steppers
+- Find a room and Room details: room code
+- Add friend: search by player name
+
+Besides text, the app uses a custom switch (`ToggleSwitch`), steppers (Create room, Waiting room) and sliders (Settings).
+
+### 9. Validation Rules
+
+The validation is my own code in `src/utils` (`validateLogin`, `validateRegister`, `getEmailError`), with Jest tests. Errors show under each field after the first submit.
+
+- Player name: required, no spaces, only letters, numbers or _, 3-16 characters, not taken by another player
+- Email: required, no spaces, valid format, no existing account with it
+- Password: no spaces, at least 8 characters
+- Confirm password: must match the password
+
+### 10. Native Device Features
+
+Used Native Feature: Camera / Image Picker (`expo-image-picker`)
+
+Usage Description:
+The camera button on the Profile avatar opens the Change photo window with Take a photo and Choose from gallery. The photo is cropped to a square, uploaded to the `avatars` bucket and shown as my profile photo instead of the ram. The camera asks for permission. The gallery doesn't, because Android's photo picker gives the app only the one photo I pick.
+
+### 11. Typical User Flow
+
+1. I register, or log in if I already have an account.
+2. In the Lobby I tap Play Co-op to see the rooms, or Create a room.
+3. I create a room and land in its Waiting room as the host. Or I join a room from the list, or with its code.
+4. In the Waiting room the players press Ready. As the host I can change the settings and share the code of a private room.
+5. When there are at least 2 players and everyone is ready, the host taps Start game. For now it shows "Game coming soon".
+6. In Profile I change my photo, see my stats and open Friends to add friends. The Leaderboard shows the best players.
+7. I leave the room with Leave, and log out from Profile.
+
+### 12. Error & Edge Case Handling
+
+Authentication errors:
+- "Wrong email or password.", "That name is taken." and "That email already has an account." show under the form or the field.
+- If the server doesn't answer, a "Can't reach the farm" box shows with Try again.
+
+Network or data errors:
+- If a list can't load (rooms, friends, leaderboard), the screen shows an error with Try again.
+- If a change fails (create, join, Ready, settings, leave, photo), a short message shows next to its button, and the old data stays.
+- The server also checks every join, so an old list can't let me into a full, playing or private room. The reason shows in a "Couldn't join" window.
+- Offline, an icon shows in the header, the buttons that change data are disabled, and the data reloads when the connection comes back.
+- If my profile can't load after login, the ProfileError screen shows with Try again and Log out.
+
+Empty or missing data:
+- Empty lists show a message: "No rooms yet" (with a Create a room button), "No friends yet", "No games yet".
+- A new player sees 0 in the Profile stats.
+- If a room is gone, the Waiting room shows "Room not found".
+
+### Not final yet
+
+- Settings is a design placeholder. The sliders and switches work, but they don't change anything yet, because there is no game sound, vibration or notifications. Language, Help & support and Privacy & terms don't open anything yet. Only the version number is real.
+- The Leaderboard and the Profile stats come from the server, but the games are sample games for the seed players. A new player has 0 games until the game saves real results.
+- The Waiting room doesn't update live. To see changes, pull down or tap refresh. Live updates with Supabase Realtime come after the exam.
+
 ## Development log
+
+<details>
+<summary>Show the development log</summary>
 
 ### Setup
 
@@ -570,5 +757,7 @@
 - [x] Install Reanimated and Gesture Handler "npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler"
 - [x] Slide the switch knobs with Reanimated
 - [x] Close the bottom sheets with a swipe down
+
+</details>
 
 </details>
