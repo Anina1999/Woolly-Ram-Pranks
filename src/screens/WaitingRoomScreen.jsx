@@ -26,9 +26,10 @@ import SlotRow from '../components/waiting-room/SlotRow';
 
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
-import useCopyToClipboard from '../hooks/useCopyToClipboard';
-
 import { leaveRoom, updateRoomPlayerReady, updateRoomSettings } from '../services';
+
+import useCopyToClipboard from '../hooks/useCopyToClipboard';
+import useIsOffline from '../hooks/useIsOffline';
 
 import getDifficulty from '../utils/getDifficulty';
 import getPlayerSlots from '../utils/getPlayerSlots';
@@ -52,6 +53,7 @@ export default function WaitingRoomScreen({ route, navigation }) {
     const [isSavingReady, setIsSavingReady] = useState(false);
     const [readyError, setReadyError] = useState('');
     const { isCopied, copy } = useCopyToClipboard();
+    const isOffline = useIsOffline();
 
     const room = rooms.find((item) => item.id === roomId);
     const roomPlayers = getRoomPlayers(players, roomId);
@@ -315,7 +317,12 @@ export default function WaitingRoomScreen({ route, navigation }) {
                         {isHost ? (
                             <GameButton title='Start game' isDisabled={!canStart} style={styles.mainButton} />
                         ) : (
-                            <ReadyButton isReady={me?.ready} style={styles.mainButton} onPress={handlePressReady} />
+                            <ReadyButton
+                                isReady={me?.ready}
+                                isDisabled={isOffline}
+                                style={styles.mainButton}
+                                onPress={handlePressReady}
+                            />
                         )}
                     </View>
                     {readyError !== '' && !error && <FormError message={readyError} />}
@@ -331,20 +338,20 @@ export default function WaitingRoomScreen({ route, navigation }) {
                     <View style={styles.settingsCard}>
                         <PrivacySetting
                             isPrivate={settingsDraft.isPrivate}
-                            isDisabled={isSaving}
+                            isDisabled={isSaving || isOffline}
                             onChange={(value) => handleChangeDraft({ isPrivate: value })}
                         />
                         <View style={styles.divider} />
                         <MaxPlayersSetting
                             maxPlayers={settingsDraft.maxPlayers}
                             playerCount={roomPlayers.length}
-                            isDisabled={isSaving}
+                            isDisabled={isSaving || isOffline}
                             onChange={(value) => handleChangeDraft({ maxPlayers: value })}
                         />
                         <View style={styles.divider} />
                         <DifficultySetting
                             difficulty={settingsDraft.difficulty}
-                            isDisabled={isSaving}
+                            isDisabled={isSaving || isOffline}
                             onChange={(value) => handleChangeDraft({ difficulty: value })}
                         />
                     </View>
@@ -364,6 +371,7 @@ export default function WaitingRoomScreen({ route, navigation }) {
                     <GameButton
                         title='Leave'
                         variant='danger'
+                        isDisabled={isOffline}
                         isLoading={isLeaving}
                         loadingTitle='Leaving…'
                         onPress={handleConfirmLeave}

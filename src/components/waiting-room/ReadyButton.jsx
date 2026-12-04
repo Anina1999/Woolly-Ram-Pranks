@@ -4,18 +4,20 @@ import CheckIcon from '../icons/CheckIcon';
 
 import { colors, fonts } from '../../styles/theme';
 
-export default function ReadyButton({ isReady, style, onPress }) {
+export default function ReadyButton({ isReady, isDisabled, style, onPress }) {
     return (
         <Pressable
             style={({ pressed }) => [
                 styles.button,
                 isReady && styles.buttonReady,
                 pressed && styles.buttonPressed,
+                isDisabled && styles.buttonDisabled,
                 style,
             ]}
+            disabled={isDisabled}
             accessibilityRole='togglebutton'
             accessibilityLabel='Ready'
-            accessibilityState={{ checked: isReady }}
+            accessibilityState={{ checked: isReady, disabled: isDisabled }}
             onPress={onPress}
         >
             <View style={[styles.face, isReady && styles.faceReady]}>
@@ -44,6 +46,9 @@ const styles = StyleSheet.create({
     buttonPressed: {
         marginTop: 4,
         paddingBottom: 0,
+    },
+    buttonDisabled: {
+        opacity: 0.6,
     },
     face: {
         flexDirection: 'row',
