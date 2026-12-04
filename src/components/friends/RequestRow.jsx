@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import GameButton from '../common/GameButton';
+import GameButton from '../common/GameButton/GameButton';
 import IconButton from '../common/IconButton';
 import RamAvatar from '../characters/RamAvatar';
 import Spinner from '../common/Spinner';

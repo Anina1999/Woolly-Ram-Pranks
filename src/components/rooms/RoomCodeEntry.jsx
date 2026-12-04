@@ -4,7 +4,7 @@ import * as Clipboard from 'expo-clipboard';
 
 import ClipboardIcon from '../icons/ClipboardIcon';
 import FormError from '../common/FormError';
-import GameButton from '../common/GameButton';
+import GameButton from '../common/GameButton/GameButton';
 import LockIcon from '../icons/LockIcon';
 
 import useIsOffline from '../../hooks/useIsOffline';

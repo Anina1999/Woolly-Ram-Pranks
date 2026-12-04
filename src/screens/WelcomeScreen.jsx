@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import Panel from '../components/common/Panel';
 import Ram from '../components/characters/Ram';
 import SceneBackground from '../components/common/SceneBackground';

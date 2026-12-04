@@ -2,7 +2,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import Badge from '../common/Badge';
 import CrownIcon from '../icons/CrownIcon';
-import GameButton from '../common/GameButton';
+import GameButton from '../common/GameButton/GameButton';
 import IconButton from '../common/IconButton';
 import RamAvatar from '../characters/RamAvatar';
 import RoomCodeEntry from './RoomCodeEntry';

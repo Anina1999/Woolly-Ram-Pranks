@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import Spinner from './Spinner';
+import Spinner from '../Spinner';
 
-import { colors, fonts } from '../../styles/theme';
+import { colors, fonts } from '../../../styles/theme';
 
 export default function GameButton({
     title,
@@ -52,6 +52,7 @@ export default function GameButton({
                 style,
             ]}
             disabled={isDisabled || isLoading}
+            accessibilityRole='button'
             accessibilityState={{ disabled: isDisabled || isLoading, busy: isLoading }}
             onPress={onPress}
         >

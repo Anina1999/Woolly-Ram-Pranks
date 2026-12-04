@@ -17,7 +17,7 @@ import SettingRow from '../components/settings/SettingRow';
 import ShieldIcon from '../components/icons/ShieldIcon';
 import SoundIcon from '../components/icons/SoundIcon';
 import SoundOffIcon from '../components/icons/SoundOffIcon';
-import ToggleSwitch from '../components/common/ToggleSwitch';
+import ToggleSwitch from '../components/common/ToggleSwitch/ToggleSwitch';
 import VibrationIcon from '../components/icons/VibrationIcon';
 import VolumeSetting from '../components/settings/VolumeSetting';
 

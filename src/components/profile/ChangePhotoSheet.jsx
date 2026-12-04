@@ -4,7 +4,7 @@ import BottomSheet from '../common/BottomSheet';
 import CameraIcon from '../icons/CameraIcon';
 import FormError from '../common/FormError';
 import GalleryIcon from '../icons/GalleryIcon';
-import GameButton from '../common/GameButton';
+import GameButton from '../common/GameButton/GameButton';
 import PhotoOption from './PhotoOption';
 import Spinner from '../common/Spinner';
 

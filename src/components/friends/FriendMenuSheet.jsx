@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import BottomSheet from '../common/BottomSheet';
 import FormError from '../common/FormError';
-import GameButton from '../common/GameButton';
+import GameButton from '../common/GameButton/GameButton';
 import RamAvatar from '../characters/RamAvatar';
 import RemoveFriendIcon from '../icons/RemoveFriendIcon';
 import Spinner from '../common/Spinner';

@@ -6,13 +6,13 @@ import BackHeader from '../components/common/BackHeader';
 import BarnIcon from '../components/icons/BarnIcon';
 import DifficultySetting from '../components/room-settings/DifficultySetting';
 import FormError from '../components/common/FormError';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import GameInput from '../components/common/GameInput';
 import MaxPlayersSetting from '../components/room-settings/MaxPlayersSetting';
 import OfflineIndicator from '../components/common/OfflineIndicator';
 import Panel from '../components/common/Panel';
 import SceneBackground from '../components/common/SceneBackground';
-import ToggleSwitch from '../components/common/ToggleSwitch';
+import ToggleSwitch from '../components/common/ToggleSwitch/ToggleSwitch';
 
 import useAuthContext from '../contexts/auth-context/useAuthContext';
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';

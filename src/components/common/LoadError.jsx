@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import GameButton from './GameButton';
+import GameButton from './GameButton/GameButton';
 import Ram from '../characters/Ram';
 import RefreshIcon from '../icons/RefreshIcon';
 

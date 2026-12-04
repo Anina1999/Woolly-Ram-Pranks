@@ -1,4 +1,4 @@
-import OfflineBadge from './OfflineBadge';
+import OfflineBadge from './OfflineBadge/OfflineBadge';
 
 import useIsOffline from '../../hooks/useIsOffline';
 

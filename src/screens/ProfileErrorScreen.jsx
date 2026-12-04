@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import FormError from '../components/common/FormError';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import LogOutIcon from '../components/icons/LogOutIcon';
 import Ram from '../components/characters/Ram';
 import RefreshIcon from '../components/icons/RefreshIcon';

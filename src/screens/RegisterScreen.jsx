@@ -4,7 +4,7 @@ import { Keyboard, StyleSheet } from 'react-native';
 import AuthFooter from '../components/auth/AuthFooter';
 import AuthLayout from '../components/auth/AuthLayout';
 import BarnBackground from '../components/auth/BarnBackground';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import GameInput from '../components/common/GameInput';
 import ServerError from '../components/auth/ServerError';
 

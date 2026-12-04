@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BackHeader from '../components/common/BackHeader';
 import DifficultySetting from '../components/room-settings/DifficultySetting';
 import FormError from '../components/common/FormError';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import GlobeIcon from '../components/icons/GlobeIcon';
 import IconButton from '../components/common/IconButton';
 import LeaveRoomPicture from '../components/waiting-room/LeaveRoomPicture';

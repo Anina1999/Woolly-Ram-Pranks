@@ -5,7 +5,7 @@ import AuthFooter from '../components/auth/AuthFooter';
 import AuthLayout from '../components/auth/AuthLayout';
 import BarnBackground from '../components/auth/BarnBackground';
 import FormError from '../components/common/FormError';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import GameInput from '../components/common/GameInput';
 import MailIcon from '../components/icons/MailIcon';
 import PasswordIcon from '../components/icons/PasswordIcon';

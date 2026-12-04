@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 
-import { colors, fonts } from '../../styles/theme';
+import { colors, fonts } from '../../../styles/theme';
 
 export default function OfflineBadge({ style }) {
     const [isTooltipVisible, setIsTooltipVisible] = useState(false);

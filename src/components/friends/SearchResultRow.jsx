@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import CheckIcon from '../icons/CheckIcon';
-import GameButton from '../common/GameButton';
+import GameButton from '../common/GameButton/GameButton';
 import PlusIcon from '../icons/PlusIcon';
 import RamAvatar from '../characters/RamAvatar';
 

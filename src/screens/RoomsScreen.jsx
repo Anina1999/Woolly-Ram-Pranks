@@ -6,7 +6,7 @@ import EmptyState from '../components/common/EmptyState';
 import FilterChip from '../components/common/FilterChip';
 import FindRoom from '../components/rooms/FindRoom';
 import ForwardIcon from '../components/icons/ForwardIcon';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import IconButton from '../components/common/IconButton';
 import LoadError from '../components/common/LoadError';
 import LoadingMessage from '../components/common/LoadingMessage';

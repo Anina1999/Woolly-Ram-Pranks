@@ -8,7 +8,7 @@ import ChangePhotoSheet from '../components/profile/ChangePhotoSheet';
 import ClockIcon from '../components/icons/ClockIcon';
 import FormError from '../components/common/FormError';
 import FriendsIcon from '../components/icons/FriendsIcon';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import GamepadIcon from '../components/icons/GamepadIcon';
 import IconButton from '../components/common/IconButton';
 import LogOutIcon from '../components/icons/LogOutIcon';

@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 
 import Badge from '../components/common/Badge';
-import GameButton from '../components/common/GameButton';
+import GameButton from '../components/common/GameButton/GameButton';
 import IconButton from '../components/common/IconButton';
 import LockedModeCard from '../components/lobby/LockedModeCard';
 import OfflineIndicator from '../components/common/OfflineIndicator';
