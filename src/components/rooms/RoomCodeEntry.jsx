@@ -7,6 +7,8 @@ import FormError from '../common/FormError';
 import GameButton from '../common/GameButton';
 import LockIcon from '../icons/LockIcon';
 
+import useIsOffline from '../../hooks/useIsOffline';
+
 import formatRoomCode, { ROOM_CODE_LENGTH } from '../../utils/formatRoomCode';
 
 import { colors, fonts } from '../../styles/theme';
@@ -14,6 +16,7 @@ import { colors, fonts } from '../../styles/theme';
 export default function RoomCodeEntry({ codeError, isJoining, onJoin, onClearCodeError }) {
     const [code, setCode] = useState('');
     const inputRef = useRef(null);
+    const isOffline = useIsOffline();
 
     const hasCodeError = codeError !== '';
 
@@ -70,7 +73,7 @@ export default function RoomCodeEntry({ codeError, isJoining, onJoin, onClearCod
             {hasCodeError && <FormError message={codeError} />}
             <GameButton
                 title='Join room'
-                isDisabled={code.length < ROOM_CODE_LENGTH}
+                isDisabled={isOffline || code.length < ROOM_CODE_LENGTH}
                 isLoading={isJoining}
                 loadingTitle='Joining…'
                 onPress={() => onJoin(code)}

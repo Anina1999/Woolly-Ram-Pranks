@@ -19,6 +19,8 @@ import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
 import { createRoom } from '../services';
 
+import useIsOffline from '../hooks/useIsOffline';
+
 import { colors, fonts } from '../styles/theme';
 
 const MIN_NAME_LENGTH = 3;
@@ -33,6 +35,7 @@ const NEW_ROOM_LEVEL = {
 export default function CreateRoomScreen({ navigation }) {
     const { user } = useAuthContext();
     const { players, reloadData } = useRoomsContext();
+    const isOffline = useIsOffline();
     const [roomName, setRoomName] = useState('');
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isPrivate, setIsPrivate] = useState(false);
@@ -129,6 +132,7 @@ export default function CreateRoomScreen({ navigation }) {
                         <DifficultySetting difficulty={difficulty} onChange={setDifficulty} />
                         <GameButton
                             title='Create'
+                            isDisabled={isOffline}
                             isLoading={isSubmitting}
                             loadingTitle='Creating…'
                             onPress={handlePressCreate}

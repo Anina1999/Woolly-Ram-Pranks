@@ -29,6 +29,7 @@ import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
 import { joinRoom, joinRoomByCode } from '../services';
 
+import useIsOffline from '../hooks/useIsOffline';
 import useTryAgain from '../hooks/useTryAgain';
 
 import getDifficulty from '../utils/getDifficulty';
@@ -56,6 +57,7 @@ export default function RoomsScreen({ navigation }) {
     const [detailsRoom, setDetailsRoom] = useState(null);
     const [isSearchVisible, setIsSearchVisible] = useState(false);
     const [codeError, setCodeError] = useState('');
+    const isOffline = useIsOffline();
 
     const handleRefresh = async () => {
         await Promise.all([reloadData(), reloadFriends()]);
@@ -137,6 +139,11 @@ export default function RoomsScreen({ navigation }) {
 
         if (room.id === me?.roomId) {
             handlePressReturn();
+            return;
+        }
+
+        if (isOffline) {
+            handlePressDetails(room);
             return;
         }
 
@@ -429,7 +436,6 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         zIndex: 1,
-        // Android draws views by elevation first; above myRoomBar (6) so the offline tooltip stays on top.
         elevation: 7,
         marginTop: 8,
         paddingHorizontal: 16,

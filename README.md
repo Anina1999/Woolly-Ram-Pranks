@@ -544,5 +544,6 @@
 
 - [x] Install NetInfo "npx expo install @react-native-community/netinfo"
 - [x] Show an offline icon in the header and explain it on long press
+- [x] Disable joining and creating rooms when offline
 
 </details>

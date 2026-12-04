@@ -8,6 +8,8 @@ import RoomRow from './RoomRow';
 import SearchIcon from '../icons/SearchIcon';
 import SegmentTab from '../common/SegmentTab';
 
+import useIsOffline from '../../hooks/useIsOffline';
+
 import formatRoomCode, { ROOM_CODE_LENGTH } from '../../utils/formatRoomCode';
 import getRoomPlayers from '../../utils/getRoomPlayers';
 
@@ -28,6 +30,7 @@ export default function FindRoom({
     const [searchMode, setSearchMode] = useState('name');
     const [searchText, setSearchText] = useState('');
     const [code, setCode] = useState('');
+    const isOffline = useIsOffline();
 
     const isCodeMode = searchMode === 'code';
     const hasCodeError = codeError !== '';
@@ -92,7 +95,7 @@ export default function FindRoom({
                     {hasCodeError && <FormError message={codeError} />}
                     <GameButton
                         title='Join room'
-                        isDisabled={code.length < ROOM_CODE_LENGTH}
+                        isDisabled={isOffline || code.length < ROOM_CODE_LENGTH}
                         isLoading={isJoining}
                         loadingTitle='Joining…'
                         onPress={() => onJoinByCode(code)}

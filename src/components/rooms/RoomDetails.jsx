@@ -7,6 +7,8 @@ import IconButton from '../common/IconButton';
 import RamAvatar from '../characters/RamAvatar';
 import RoomCodeEntry from './RoomCodeEntry';
 
+import useIsOffline from '../../hooks/useIsOffline';
+
 import getDifficulty from '../../utils/getDifficulty';
 import { JOIN_ERROR_TEXTS } from '../../utils/getJoinErrorText';
 import getPlayerSlots from '../../utils/getPlayerSlots';
@@ -28,6 +30,7 @@ export default function RoomDetails({
     onJoinByCode,
     onClearCodeError,
 }) {
+    const isOffline = useIsOffline();
     const roomPlayers = getRoomPlayers(players, room.id);
     const difficulty = getDifficulty(room.difficulty);
     const statusColors = getStatusColors(room.status);
@@ -94,7 +97,15 @@ export default function RoomDetails({
             );
         }
 
-        return <GameButton title='Join room' isLoading={isJoining} loadingTitle='Joining…' onPress={onPressJoin} />;
+        return (
+            <GameButton
+                title='Join room'
+                isDisabled={isOffline}
+                isLoading={isJoining}
+                loadingTitle='Joining…'
+                onPress={onPressJoin}
+            />
+        );
     };
 
     return (
