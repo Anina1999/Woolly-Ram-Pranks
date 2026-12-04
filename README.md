@@ -547,5 +547,15 @@
 - [x] Disable joining and creating rooms when offline
 - [x] Disable Ready, Leave and the room settings when offline
 - [x] Disable friend requests, photo changes and Log out when offline
+- [x] Reload the data when the connection comes back
+
+</details>
+
+### Tests
+
+<details>
+<summary>Steps to add unit tests</summary>
+
+- [x] Install Jest and React Native Testing Library "npx expo install jest-expo jest @types/jest "--" --save-dev" and "npx expo install @testing-library/react-native "--" --save-dev"
 
 </details>
