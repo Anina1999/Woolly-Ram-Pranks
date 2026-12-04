@@ -1,9 +1,16 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import Animated from 'react-native-reanimated';
+
+import useKnobSlide from '../../../hooks/useKnobSlide';
 
 import { colors } from '../../../styles/theme';
 
+const THUMB_TRAVEL = 26;
+const THUMB_TRAVEL_SMALL = 22;
+
 export default function ToggleSwitch({ value, size, accessibilityLabel, onValueChange }) {
     const isSmall = size === 'small';
+    const thumbStyle = useKnobSlide(value, isSmall ? THUMB_TRAVEL_SMALL : THUMB_TRAVEL);
 
     const handlePress = () => {
         onValueChange(!value);
@@ -18,7 +25,7 @@ export default function ToggleSwitch({ value, size, accessibilityLabel, onValueC
             hitSlop={10}
             onPress={handlePress}
         >
-            <View style={[styles.thumb, isSmall && styles.thumbSmall]} />
+            <Animated.View style={[styles.thumb, isSmall && styles.thumbSmall, thumbStyle]} />
         </Pressable>
     );
 }
@@ -41,7 +48,6 @@ const styles = StyleSheet.create({
         borderRadius: 15,
     },
     trackOn: {
-        justifyContent: 'flex-end',
         borderColor: colors.primaryEdge,
         backgroundColor: colors.primary,
     },

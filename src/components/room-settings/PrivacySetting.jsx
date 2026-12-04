@@ -1,11 +1,18 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import GlobeIcon from '../icons/GlobeIcon';
 import LockIcon from '../icons/LockIcon';
 
+import useKnobSlide from '../../hooks/useKnobSlide';
+
 import { colors, fonts } from '../../styles/theme';
 
+const KNOB_TRAVEL = 44;
+
 export default function PrivacySetting({ isPrivate, isDisabled, onChange }) {
+    const knobStyle = useKnobSlide(isPrivate, KNOB_TRAVEL);
+
     const handlePress = () => {
         onChange(!isPrivate);
     };
@@ -28,13 +35,13 @@ export default function PrivacySetting({ isPrivate, isDisabled, onChange }) {
             >
                 <GlobeIcon size={20} color={colors.privacyIcon} />
                 <LockIcon size={20} color={colors.privacyIcon} />
-                <View style={[styles.knob, isPrivate && styles.knobPrivate]}>
+                <Animated.View style={[styles.knob, isPrivate && styles.knobPrivate, knobStyle]}>
                     {isPrivate ? (
                         <LockIcon size={20} color={colors.privacyKnobLock} />
                     ) : (
                         <GlobeIcon size={20} color={colors.privacyKnobGlobe} />
                     )}
-                </View>
+                </Animated.View>
             </Pressable>
         </View>
     );
@@ -95,7 +102,6 @@ const styles = StyleSheet.create({
         elevation: 2,
     },
     knobPrivate: {
-        left: 47,
         borderColor: colors.privacyKnobEdge,
         backgroundColor: colors.privacyKnob,
     },

@@ -560,3 +560,13 @@
 - [x] Load icons in the tests - "npx expo install expo-asset"
 
 </details>
+
+### Animations
+
+<details>
+<summary>Steps to add animations and gestures</summary>
+
+- [x] Install Reanimated and Gesture Handler "npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler"
+- [x] Slide the switch knobs with Reanimated
+
+</details>
