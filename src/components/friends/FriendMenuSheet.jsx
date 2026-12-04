@@ -7,11 +7,15 @@ import RamAvatar from '../characters/RamAvatar';
 import RemoveFriendIcon from '../icons/RemoveFriendIcon';
 import Spinner from '../common/Spinner';
 
+import useIsOffline from '../../hooks/useIsOffline';
+
 import getFriendRoomText from '../../utils/getFriendRoomText';
 
 import { colors, fonts } from '../../styles/theme';
 
 export default function FriendMenuSheet({ visible, friendship, room, isRemoving, removeError, onRemove, onClose }) {
+    const isOffline = useIsOffline();
+
     return (
         <BottomSheet visible={visible} onClose={onClose}>
             {friendship && (
@@ -30,10 +34,14 @@ export default function FriendMenuSheet({ visible, friendship, room, isRemoving,
                     </View>
                     <View style={styles.card}>
                         <Pressable
-                            style={({ pressed }) => [styles.option, pressed && styles.optionPressed]}
+                            style={({ pressed }) => [
+                                styles.option,
+                                pressed && styles.optionPressed,
+                                isOffline && styles.optionDisabled,
+                            ]}
                             accessibilityRole='button'
-                            accessibilityState={{ disabled: isRemoving, busy: isRemoving }}
-                            disabled={isRemoving}
+                            accessibilityState={{ disabled: isRemoving || isOffline, busy: isRemoving }}
+                            disabled={isRemoving || isOffline}
                             onPress={onRemove}
                         >
                             {isRemoving ? (
@@ -94,6 +102,9 @@ const styles = StyleSheet.create({
         gap: 12,
         minHeight: 56,
         paddingHorizontal: 14,
+    },
+    optionDisabled: {
+        opacity: 0.5,
     },
     optionPressed: {
         backgroundColor: colors.surfacePressed,

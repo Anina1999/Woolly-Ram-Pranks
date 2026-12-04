@@ -23,6 +23,7 @@ import useAuthContext from '../contexts/auth-context/useAuthContext';
 import useFriendsContext from '../contexts/friends-context/useFriendsContext';
 import useProfileContext from '../contexts/profile-context/useProfileContext';
 
+import useIsOffline from '../hooks/useIsOffline';
 import useLogOut from '../hooks/useLogOut';
 import useMyStats from '../hooks/useMyStats';
 
@@ -43,6 +44,7 @@ export default function ProfileScreen({ navigation }) {
     const { profile, changeAvatar } = useProfileContext();
     const { requests, isLoading: isFriendsLoading, reloadFriends } = useFriendsContext();
     const { isLoggingOut, logOutError, handlePressLogOut } = useLogOut();
+    const isOffline = useIsOffline();
     const { stats, isLoading: isStatsLoading, error: statsError, reloadStats } = useMyStats(user.id);
     const [isPhotoSheetVisible, setIsPhotoSheetVisible] = useState(false);
     const [isSavingPhoto, setIsSavingPhoto] = useState(false);
@@ -280,6 +282,7 @@ export default function ProfileScreen({ navigation }) {
                     <GameButton
                         title='Log out'
                         variant='dangerSecondary'
+                        isDisabled={isOffline}
                         isLoading={isLoggingOut}
                         loadingTitle='Logging out…'
                         onPress={handlePressLogOut}

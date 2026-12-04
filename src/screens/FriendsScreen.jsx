@@ -23,6 +23,7 @@ import useProfileContext from '../contexts/profile-context/useProfileContext';
 import useRoomsContext from '../contexts/rooms-context/useRoomsContext';
 
 import useFriendSearch from '../hooks/useFriendSearch';
+import useIsOffline from '../hooks/useIsOffline';
 import useTryAgain from '../hooks/useTryAgain';
 
 import getAnswerRequestErrorText from '../utils/getAnswerRequestErrorText';
@@ -67,6 +68,8 @@ export default function FriendsScreen({ navigation }) {
     const [isRemoving, setIsRemoving] = useState(false);
     const [removeError, setRemoveError] = useState('');
 
+    const isOffline = useIsOffline();
+    const addFriendIconColor = isOffline ? colors.disabledButtonText : colors.textOnPrimary;
     const { isRetrying, handlePressTryAgain } = useTryAgain(reloadFriends);
     const isErrorShown = error !== null || isRetrying;
     const isFirstLoad = isLoading && friends.length === 0 && requests.length === 0 && !isRetrying;
@@ -198,8 +201,13 @@ export default function FriendsScreen({ navigation }) {
             <BackHeader onBack={handlePressBack}>
                 <Text style={styles.title}>Friends</Text>
                 <OfflineIndicator />
-                <IconButton variant='primary' accessibilityLabel='Add friend' onPress={handlePressAdd}>
-                    <AddFriendIcon />
+                <IconButton
+                    variant='primary'
+                    isDisabled={isOffline}
+                    accessibilityLabel='Add friend'
+                    onPress={handlePressAdd}
+                >
+                    <AddFriendIcon color={addFriendIconColor} />
                 </IconButton>
             </BackHeader>
             <ScreenPanel style={styles.panel}>
@@ -229,7 +237,7 @@ export default function FriendsScreen({ navigation }) {
                                             friend={request.friend}
                                             isAccepting={isAnswering(request.id, 'accept')}
                                             isDeclining={isAnswering(request.id, 'decline')}
-                                            isDisabled={requestAction !== null}
+                                            isDisabled={isOffline || requestAction !== null}
                                             onAccept={() => handleAcceptRequest(request.id)}
                                             onDecline={() => handleDeclineRequest(request.id)}
                                         />

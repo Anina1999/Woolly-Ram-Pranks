@@ -8,6 +8,8 @@ import GameButton from '../common/GameButton';
 import PhotoOption from './PhotoOption';
 import Spinner from '../common/Spinner';
 
+import useIsOffline from '../../hooks/useIsOffline';
+
 import { colors, fonts } from '../../styles/theme';
 
 export default function ChangePhotoSheet({
@@ -23,6 +25,8 @@ export default function ChangePhotoSheet({
     onNotNow,
     onClose,
 }) {
+    const isOffline = useIsOffline();
+
     return (
         <BottomSheet visible={visible} onClose={onClose}>
             {isCameraInfoVisible ? (
@@ -42,7 +46,7 @@ export default function ChangePhotoSheet({
                             icon={<CameraIcon />}
                             title='Take a photo'
                             subtitle='Use your camera'
-                            isDisabled={isSaving}
+                            isDisabled={isSaving || isOffline}
                             onPress={onTakePhoto}
                         />
                         <View style={styles.divider} />
@@ -51,7 +55,7 @@ export default function ChangePhotoSheet({
                             variant='accent'
                             title='Choose from gallery'
                             subtitle='Pick a photo from your phone'
-                            isDisabled={isSaving}
+                            isDisabled={isSaving || isOffline}
                             onPress={onChooseFromGallery}
                         />
                     </View>
