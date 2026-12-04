@@ -1,19 +1,19 @@
 import { useRef, useState } from 'react';
 import { Keyboard } from 'react-native';
 
-import AuthFooter from '../components/auth/AuthFooter';
-import AuthLayout from '../components/auth/AuthLayout';
-import BarnBackground from '../components/auth/BarnBackground';
-import FormError from '../components/common/FormError';
-import GameButton from '../components/common/GameButton/GameButton';
-import GameInput from '../components/common/GameInput';
-import MailIcon from '../components/icons/MailIcon';
-import PasswordIcon from '../components/icons/PasswordIcon';
-import ServerError from '../components/auth/ServerError';
+import AuthFooter from '../../components/auth/AuthFooter';
+import AuthLayout from '../../components/auth/AuthLayout';
+import BarnBackground from '../../components/auth/BarnBackground';
+import FormError from '../../components/common/FormError';
+import GameButton from '../../components/common/GameButton/GameButton';
+import GameInput from '../../components/common/GameInput';
+import MailIcon from '../../components/icons/MailIcon';
+import PasswordIcon from '../../components/icons/PasswordIcon';
+import ServerError from '../../components/auth/ServerError';
 
-import useAuthContext from '../contexts/auth-context/useAuthContext';
+import useAuthContext from '../../contexts/auth-context/useAuthContext';
 
-import validateLogin from '../utils/validateLogin/validateLogin';
+import validateLogin from '../../utils/validateLogin/validateLogin';
 
 export default function LoginScreen({ navigation }) {
     const { login } = useAuthContext();

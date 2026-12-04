@@ -2,8 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import OfflineBadge from './OfflineBadge';
 
-jest.mock('@expo/vector-icons', () => ({ Feather: () => null }));
-
 describe('OfflineBadge', () => {
     test('hides the tooltip at the start', async () => {
         await render(<OfflineBadge />);

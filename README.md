@@ -557,5 +557,6 @@
 <summary>Steps to add unit tests</summary>
 
 - [x] Install Jest and React Native Testing Library "npx expo install jest-expo jest @types/jest "--" --save-dev" and "npx expo install @testing-library/react-native "--" --save-dev"
+- [x] Load icons in the tests - "npx expo install expo-asset"
 
 </details>
