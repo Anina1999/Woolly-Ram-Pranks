@@ -33,7 +33,7 @@ import useIsOffline from '../hooks/useIsOffline';
 import useTryAgain from '../hooks/useTryAgain';
 
 import getDifficulty from '../utils/getDifficulty';
-import getJoinErrorText from '../utils/getJoinErrorText';
+import getJoinErrorText from '../utils/getJoinErrorText/getJoinErrorText';
 import getRoomPlayers from '../utils/getRoomPlayers';
 
 import { colors, fonts } from '../styles/theme';

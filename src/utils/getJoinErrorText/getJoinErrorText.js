@@ -12,7 +12,7 @@ export default function getJoinErrorText(error) {
     }
 
     if (error.code === 'P0001') {
-        return JOIN_ERROR_TEXTS[error.message];
+        return JOIN_ERROR_TEXTS[error.message] || "Couldn't join the room. Try again.";
     }
 
     return "Couldn't reach the farm. Check your connection and try again.";

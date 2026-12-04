@@ -34,7 +34,7 @@ import useIsOffline from '../hooks/useIsOffline';
 import getDifficulty from '../utils/getDifficulty';
 import getPlayerSlots from '../utils/getPlayerSlots';
 import getRoomPlayers from '../utils/getRoomPlayers';
-import getRoomStatus from '../utils/getRoomStatus';
+import getRoomStatus from '../utils/getRoomStatus/getRoomStatus';
 
 import { colors, fonts } from '../styles/theme';
 

@@ -10,7 +10,7 @@ import RoomCodeEntry from './RoomCodeEntry';
 import useIsOffline from '../../hooks/useIsOffline';
 
 import getDifficulty from '../../utils/getDifficulty';
-import { JOIN_ERROR_TEXTS } from '../../utils/getJoinErrorText';
+import { JOIN_ERROR_TEXTS } from '../../utils/getJoinErrorText/getJoinErrorText';
 import getPlayerSlots from '../../utils/getPlayerSlots';
 import getRoomPlayers from '../../utils/getRoomPlayers';
 import getStatusColors from '../../utils/getStatusColors';
