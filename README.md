@@ -568,5 +568,6 @@
 
 - [x] Install Reanimated and Gesture Handler "npx expo install react-native-reanimated react-native-worklets react-native-gesture-handler"
 - [x] Slide the switch knobs with Reanimated
+- [x] Close the bottom sheets with a swipe down
 
 </details>
