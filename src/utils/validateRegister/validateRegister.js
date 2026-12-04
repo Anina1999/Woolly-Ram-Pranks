@@ -1,4 +1,4 @@
-import getEmailError from './getEmailError';
+import getEmailError from '../getEmailError/getEmailError';
 
 export const MAX_USERNAME_LENGTH = 16;
 

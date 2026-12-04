@@ -9,7 +9,7 @@ import LockIcon from '../icons/LockIcon';
 
 import useIsOffline from '../../hooks/useIsOffline';
 
-import formatRoomCode, { ROOM_CODE_LENGTH } from '../../utils/formatRoomCode';
+import formatRoomCode, { ROOM_CODE_LENGTH } from '../../utils/formatRoomCode/formatRoomCode';
 
 import { colors, fonts } from '../../styles/theme';
 

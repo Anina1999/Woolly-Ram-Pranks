@@ -12,7 +12,7 @@ import useAuthContext from '../contexts/auth-context/useAuthContext';
 
 import { isUsernameTaken } from '../services';
 
-import validateRegister, { MAX_USERNAME_LENGTH } from '../utils/validateRegister';
+import validateRegister, { MAX_USERNAME_LENGTH } from '../utils/validateRegister/validateRegister';
 
 export default function RegisterScreen({ navigation }) {
     const { register } = useAuthContext();

@@ -13,7 +13,7 @@ import ServerError from '../components/auth/ServerError';
 
 import useAuthContext from '../contexts/auth-context/useAuthContext';
 
-import validateLogin from '../utils/validateLogin';
+import validateLogin from '../utils/validateLogin/validateLogin';
 
 export default function LoginScreen({ navigation }) {
     const { login } = useAuthContext();

@@ -10,7 +10,7 @@ import SegmentTab from '../common/SegmentTab';
 
 import useIsOffline from '../../hooks/useIsOffline';
 
-import formatRoomCode, { ROOM_CODE_LENGTH } from '../../utils/formatRoomCode';
+import formatRoomCode, { ROOM_CODE_LENGTH } from '../../utils/formatRoomCode/formatRoomCode';
 import getRoomPlayers from '../../utils/getRoomPlayers';
 
 import { colors, fonts } from '../../styles/theme';

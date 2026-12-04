@@ -1,4 +1,4 @@
-import getEmailError from './getEmailError';
+import getEmailError from '../getEmailError/getEmailError';
 
 const SPACE_PATTERN = /\s/;
 const MIN_PASSWORD_LENGTH = 8;
